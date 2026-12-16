@@ -1,109 +1,222 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Equivalencias entre fracciones | JBMATH</title>
-<link rel="stylesheet" href="../assets/style.css" />
+
+<link rel="stylesheet" href="../assets/style.css">
 
 <style>
 
+/* ==================================
+   ESTILOS GENERALES
+================================== */
+
 .mini-note{
-margin-top:12px;
-padding:12px;
-border-radius:16px;
-border:1px solid rgba(124,58,237,.35);
-background:rgba(124,58,237,.10);
-color:rgba(255,255,255,.86);
+    margin-top:12px;
+    padding:12px;
+    border-radius:16px;
+    border:1px solid rgba(124,58,237,.35);
+    background:rgba(124,58,237,.10);
+    color:rgba(255,255,255,.86);
 }
 
 .grid2{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:14px;
-margin-top:14px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:14px;
 }
 
-@media (max-width:860px){
-.grid2{grid-template-columns:1fr;}
+@media(max-width:860px){
+    .grid2{
+        grid-template-columns:1fr;
+    }
 }
 
 .panel{
-border:1px solid var(--line);
-background:rgba(255,255,255,.05);
-border-radius:16px;
-padding:14px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.05);
+    border-radius:16px;
+    padding:14px;
 }
 
 .mono{
-font-family:ui-monospace,monospace;
+    font-family:ui-monospace,monospace;
 }
 
 .tool{
-margin-top:14px;
-border:1px solid var(--line);
-background:rgba(255,255,255,.05);
-border-radius:16px;
-padding:14px;
+    margin-top:14px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.05);
+    border-radius:16px;
+    padding:14px;
 }
 
 .input{
-padding:10px 12px;
-border-radius:14px;
-border:1px solid rgba(255,255,255,.14);
-background:rgba(255,255,255,.06);
-color:rgba(255,255,255,.9);
-outline:none;
-width:120px;
+    padding:10px 12px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);
+    color:rgba(255,255,255,.9);
+    outline:none;
+    width:120px;
 }
 
 .row{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-top:10px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
 }
 
 .feedback{
-margin-top:10px;
-color:var(--muted);
+    margin-top:10px;
+    color:var(--muted);
 }
 
 .ok{color:#4ade80;}
 .warn{color:#fbbf24;}
 
+/* ==================================
+   MINI QUIZ
+================================== */
+
 .quiz{
-margin-top:16px;
-border:1px solid var(--line);
-background:rgba(255,255,255,.05);
-border-radius:16px;
-padding:14px;
+    margin-top:16px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.05);
+    border-radius:16px;
+    padding:18px;
+}
+
+.quiz h3{
+    margin-top:15px;
+    margin-bottom:12px;
+    line-height:1.5;
 }
 
 .opts{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-top:8px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:14px;
 }
 
-.btn-ok{background:rgba(34,197,94,.2);}
-.btn-bad{background:rgba(239,68,68,.2);}
+.quiz-option{
+    width:100%;
+    text-align:left;
+    padding:13px 15px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.06);
+    color:inherit;
+    cursor:pointer;
+    transition:all .2s;
+    font-size:15px;
+}
+
+.quiz-option:hover:not(:disabled){
+    background:rgba(124,58,237,.18);
+    border-color:#8b5cf6;
+    transform:translateY(-1px);
+}
+
+.quiz-option:disabled{
+    cursor:not-allowed;
+    opacity:.9;
+}
+
+.quiz-option.correct{
+    background:rgba(34,197,94,.18);
+    border-color:#4ade80;
+}
+
+.quiz-option.incorrect{
+    background:rgba(239,68,68,.18);
+    border-color:#f87171;
+}
+
+.quiz-progress{
+    height:8px;
+    background:rgba(255,255,255,.10);
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.quiz-progress-bar{
+    height:100%;
+    background:#8b5cf6;
+    transition:width .3s;
+}
+
+.quiz-result{
+    text-align:center;
+    padding:15px 5px;
+}
+
+.quiz-result h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.quiz-score{
+    font-size:42px;
+    font-weight:800;
+    margin:15px 0;
+}
+
+.quiz-info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:14px;
+    color:var(--muted);
+}
+
+.quiz-feedback{
+    padding:12px;
+    margin-top:14px;
+    border-radius:12px;
+    background:rgba(255,255,255,.04);
+}
+
+.quiz-option:focus-visible{
+    outline:2px solid #a78bfa;
+    outline-offset:3px;
+}
 
 </style>
 </head>
 
 <body>
 
+<!-- ==================================
+     ENCABEZADO
+================================== -->
+
 <header class="site-header">
+
 <div class="header-inner container">
 
 <a class="brand" href="../index.html">
-<img class="brand-logo" src="../assets/imagenes/logo.png" alt="Logo JBMATH" />
+
+<img
+    class="brand-logo"
+    src="../assets/imagenes/logo.png"
+    alt="Logo JBMATH"
+>
+
 <div class="brand-text">
 <span class="brand-name">JBMATH</span>
 <span class="brand-tagline">Plataforma educativa</span>
 </div>
+
 </a>
 
 <nav class="site-nav">
@@ -115,32 +228,57 @@ margin-top:8px;
 </div>
 </header>
 
+
+<!-- ==================================
+     CONTENIDO PRINCIPAL
+================================== -->
+
 <main class="container">
 
 <nav class="breadcrumbs">
+
 <a href="../index.html">Inicio</a>
 <span class="sep">›</span>
+
 <a href="../pm1_progresiones.html">Pensamiento Matemático I</a>
 <span class="sep">›</span>
+
 <span>Propósito 1</span>
 <span class="sep">›</span>
+
 <strong>Equivalencias de fracciones</strong>
+
 </nav>
 
+
+<!-- ==================================
+     PRESENTACION DEL TEMA
+================================== -->
+
 <section class="hero">
+
 <div class="hero-card">
 
 <p class="badge">PM I · Propósito 1</p>
 
-<h1 class="title">Equivalencias entre fracciones</h1>
+<h1 class="title">
+Equivalencias entre fracciones
+</h1>
 
 <p class="subtitle">
 Comprender cuándo dos fracciones representan la misma cantidad.
 </p>
 
 <div class="search-wrap">
-<a class="btn" href="pm1_p1_t15.html">← Tema anterior</a>
-<a class="btn" href="pm1_p1_t17.html">Siguiente tema →</a>
+
+<a class="btn" href="pm1_p1_t15.html">
+← Tema anterior
+</a>
+
+<a class="btn" href="pm1_p1_t17.html">
+Siguiente tema →
+</a>
+
 </div>
 
 </div>
@@ -148,18 +286,23 @@ Comprender cuándo dos fracciones representan la misma cantidad.
 
 
 <section class="topic">
+
 <div class="topic-card">
+
+
+<!-- ==================================
+     1. FRACCIONES EQUIVALENTES
+================================== -->
 
 <h2>1) ¿Qué son fracciones equivalentes?</h2>
 
 <p>
-Dos fracciones son <strong>equivalentes</strong> cuando representan la misma cantidad aunque
-tengan numerador y denominador diferentes.
+Dos fracciones son <strong>equivalentes</strong> cuando representan la misma cantidad aunque tengan numerador y denominador diferentes.
 </p>
 
 <div class="mini-note">
 
-Ejemplo:
+<strong>Ejemplo:</strong>
 
 <p class="mono">
 1/2 = 2/4 = 3/6
@@ -170,10 +313,14 @@ Todas representan la misma cantidad: la mitad.
 </div>
 
 
+<!-- ==================================
+     2. COMO OBTENER EQUIVALENCIAS
+================================== -->
+
 <h2>2) ¿Cómo obtener fracciones equivalentes?</h2>
 
 <p>
-Se multiplican o dividen el numerador y el denominador por el mismo número.
+Se multiplican o dividen el numerador y el denominador por el mismo número distinto de cero.
 </p>
 
 <div class="grid2">
@@ -183,13 +330,11 @@ Se multiplican o dividen el numerador y el denominador por el mismo número.
 <h3>Multiplicando</h3>
 
 <p class="mono">
-
 1/3 × 2/2 = 2/6
-
 </p>
 
 <p>
-La fracción no cambia su valor.
+La fracción no cambia su valor porque multiplicamos ambos términos por el mismo número.
 </p>
 
 </div>
@@ -199,9 +344,7 @@ La fracción no cambia su valor.
 <h3>Dividiendo</h3>
 
 <p class="mono">
-
 6/9 ÷ 3/3 = 2/3
-
 </p>
 
 <p>
@@ -213,19 +356,29 @@ Se obtiene una fracción equivalente más simple.
 </div>
 
 
+<!-- ==================================
+     3. ENTEROS COMO FRACCIONES
+================================== -->
+
 <h2>3) Enteros como fracciones</h2>
 
 <p>
-Cualquier número entero puede escribirse como una fracción.
+Cualquier número entero puede escribirse como una fracción cuyo denominador sea 1.
 </p>
 
 <div class="mini-note">
 
-Ejemplos:
+<strong>Ejemplos:</strong>
 
 <p class="mono">
-5 = 5/1  
-8 = 8/1  
+5 = 5/1
+</p>
+
+<p class="mono">
+8 = 8/1
+</p>
+
+<p class="mono">
 12 = 12/1
 </p>
 
@@ -236,6 +389,10 @@ Esto es útil para realizar operaciones con fracciones.
 </p>
 
 
+<!-- ==================================
+     4. EJEMPLOS
+================================== -->
+
 <h2>4) Ejemplos de equivalencia</h2>
 
 <div class="panel">
@@ -245,47 +402,87 @@ Esto es útil para realizar operaciones con fracciones.
 <li class="mono">4/8 = 1/2</li>
 <li class="mono">6/3 = 2</li>
 <li class="mono">10/5 = 2</li>
+<li class="mono">9/12 = 3/4</li>
 </ul>
 
 </div>
 
 
+<!-- ==================================
+     5. HERRAMIENTA INTERACTIVA
+================================== -->
+
 <h2>5) Herramienta interactiva</h2>
 
-<p>Introduce una fracción y genera una equivalente.</p>
+<p>
+Introduce una fracción y genera una equivalente multiplicando el numerador y el denominador por 2.
+</p>
 
 <div class="tool">
 
 <div class="row">
 
-<input id="num" class="input" placeholder="numerador">
-<input id="den" class="input" placeholder="denominador">
+<input
+    type="number"
+    id="num"
+    class="input"
+    placeholder="Numerador"
+    step="1"
+>
 
-<button class="btn" onclick="equivalente()">Generar</button>
+<input
+    type="number"
+    id="den"
+    class="input"
+    placeholder="Denominador"
+    step="1"
+>
 
-</div>
-
-<div class="feedback" id="resultado"></div>
-
-</div>
-
-
-<h2 style="margin-top:22px;">6) Mini-quiz</h2>
-
-<div class="quiz" id="quizBox">
-
-<p><strong>¿Cuál es equivalente a 1/2?</strong></p>
-
-<div class="opts">
-
-<button class="btn" onclick="quiz(this,true)">2/4</button>
-<button class="btn" onclick="quiz(this,false)">3/5</button>
-<button class="btn" onclick="quiz(this,false)">4/7</button>
-
-</div>
+<button
+    type="button"
+    class="btn"
+    onclick="equivalente()"
+>
+Generar
+</button>
 
 </div>
 
+<div
+    class="feedback"
+    id="resultado"
+    aria-live="polite"
+></div>
+
+</div>
+
+
+<!-- ==================================
+     6. MINI QUIZ
+================================== -->
+
+<h2 style="margin-top:22px;">
+6) Mini-quiz
+</h2>
+
+<p>
+Responde las siguientes 10 preguntas para comprobar tus conocimientos sobre fracciones equivalentes.
+</p>
+
+<div
+    class="quiz"
+    id="quizBox"
+    aria-live="polite"
+>
+
+<p>Cargando cuestionario...</p>
+
+</div>
+
+
+<!-- ==================================
+     7. VIDEO
+================================== -->
 
 <section class="video-block">
 
@@ -296,10 +493,12 @@ Esto es útil para realizar operaciones con fracciones.
 <div class="video-frame">
 
 <iframe
-src="https://www.youtube.com/embed/BrAs6Tz3ZUE"
-title="Fracciones equivalentes"
-frameborder="0"
-allowfullscreen>
+    src="https://www.youtube.com/embed/BrAs6Tz3ZUE"
+    title="Fracciones equivalentes"
+    frameborder="0"
+    loading="lazy"
+    allowfullscreen
+>
 </iframe>
 
 </div>
@@ -307,14 +506,17 @@ allowfullscreen>
 <div class="video-meta">
 
 <p class="video-mini">
+
 <strong>Objetivo:</strong>
+
 Identificar cuándo dos fracciones representan la misma cantidad.
+
 </p>
 
 <ul class="video-points">
-<li>Concepto de equivalencia</li>
-<li>Multiplicación y división por el mismo número</li>
-<li>Enteros como fracciones</li>
+<li>Concepto de equivalencia.</li>
+<li>Multiplicación y división por el mismo número.</li>
+<li>Enteros como fracciones.</li>
 </ul>
 
 </div>
@@ -324,8 +526,16 @@ Identificar cuándo dos fracciones representan la misma cantidad.
 </section>
 
 
+<!-- ==================================
+     NAVEGACION
+================================== -->
+
 <div class="search-wrap">
-<a class="btn" href="pm1_p1_t17.html">Ir al siguiente tema →</a>
+
+<a class="btn" href="pm1_p1_t17.html">
+Ir al siguiente tema →
+</a>
+
 </div>
 
 </div>
@@ -334,69 +544,544 @@ Identificar cuándo dos fracciones representan la misma cantidad.
 </main>
 
 
+<!-- ==================================
+     PIE DE PAGINA
+================================== -->
+
 <footer class="site-footer">
+
 <div class="container footer-inner">
 
 <div class="footer-copy">
+
 <p>© 2025 Profe JB — JBMATH</p>
-<p class="muted">Hecho con café y números.</p>
+
+<p class="muted">
+Hecho con café y números.
+</p>
+
 </div>
 
-<a class="yt-link"
-href="https://www.youtube.com/@JBMATH"
-target="_blank">
+<a
+    class="yt-link"
+    href="https://www.youtube.com/@JBMATH"
+    target="_blank"
+    rel="noopener noreferrer"
+>
 
 <svg class="yt-icon" viewBox="0 0 24 24">
+
 <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.7 12 4.7 12 4.7s-5.7 0-7.5.4A3 3 0 0 0 2.4 7.2 31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.4 7.5.4 7.5.4s5.7 0 7.5-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8z"/>
+
 <path d="M10 15.5v-7l6 3.5-6 3.5z" fill="currentColor"/>
+
 </svg>
 
 </a>
 
 </div>
+
 </footer>
 
 
+<!-- ==================================
+     JAVASCRIPT
+================================== -->
+
 <script>
+
+
+// ======================================
+// 1. GENERADOR DE FRACCIONES EQUIVALENTES
+// ======================================
 
 function equivalente(){
 
-let n=document.getElementById("num").value
-let d=document.getElementById("den").value
-let res=document.getElementById("resultado")
+    const nTexto = document.getElementById("num").value.trim();
+    const dTexto = document.getElementById("den").value.trim();
 
-if(n==""||d==""){
-res.innerHTML="Escribe numerador y denominador"
-return
+    const res = document.getElementById("resultado");
+
+    if(nTexto === "" || dTexto === ""){
+        res.textContent = "Escribe el numerador y el denominador.";
+        res.className = "feedback warn";
+        return;
+    }
+
+    const n = Number(nTexto);
+    const d = Number(dTexto);
+
+    if(!Number.isInteger(n) || !Number.isInteger(d)){
+        res.textContent = "Introduce números enteros.";
+        res.className = "feedback warn";
+        return;
+    }
+
+    if(d === 0){
+        res.textContent = "El denominador no puede ser cero.";
+        res.className = "feedback warn";
+        return;
+    }
+
+    const n2 = n * 2;
+    const d2 = d * 2;
+
+    res.className = "feedback ok";
+
+    res.innerHTML =
+        "Una fracción equivalente es: <strong>" +
+        n2 + "/" + d2 +
+        "</strong><br><br>" +
+        "Porque multiplicamos el numerador y el denominador por 2.";
+
 }
 
-if(d==0){
-res.innerHTML="El denominador no puede ser 0"
-return
+
+// ======================================
+// 2. PREGUNTAS DEL MINI QUIZ
+// ======================================
+
+const preguntas = [
+
+    {
+        pregunta: "1. ¿Cuándo dos fracciones son equivalentes?",
+
+        opciones: [
+            "Cuando tienen el mismo denominador.",
+            "Cuando representan la misma cantidad.",
+            "Cuando tienen numeradores diferentes.",
+            "Cuando sus denominadores son mayores que 1."
+        ],
+
+        correcta: 1,
+
+        explicacion: "Dos fracciones son equivalentes cuando representan el mismo valor, aunque sus numeradores y denominadores sean diferentes."
+    },
+
+    {
+        pregunta: "2. ¿Cuál de las siguientes fracciones es equivalente a 1/2?",
+
+        opciones: [
+            "2/3",
+            "3/5",
+            "2/4",
+            "4/6"
+        ],
+
+        correcta: 2,
+
+        explicacion: "2/4 es equivalente a 1/2 porque podemos dividir el numerador y el denominador entre 2."
+    },
+
+    {
+        pregunta: "3. ¿Qué resultado se obtiene al multiplicar 2/3 por 2/2?",
+
+        opciones: [
+            "2/6",
+            "4/6",
+            "4/3",
+            "2/3"
+        ],
+
+        correcta: 1,
+
+        explicacion: "Multiplicamos 2 × 2 = 4 y 3 × 2 = 6. Por tanto, obtenemos 4/6."
+    },
+
+    {
+        pregunta: "4. ¿Cuál es una fracción equivalente a 3/4?",
+
+        opciones: [
+            "6/8",
+            "5/8",
+            "3/8",
+            "4/6"
+        ],
+
+        correcta: 0,
+
+        explicacion: "3/4 × 2/2 = 6/8. Ambas fracciones representan la misma cantidad."
+    },
+
+    {
+        pregunta: "5. Simplifica la fracción 8/12.",
+
+        opciones: [
+            "4/6",
+            "3/4",
+            "2/3",
+            "1/3"
+        ],
+
+        correcta: 2,
+
+        explicacion: "Dividimos el numerador y el denominador entre 4: 8/12 = 2/3."
+    },
+
+    {
+        pregunta: "6. ¿Qué número debe multiplicar al numerador y denominador de 2/5 para obtener 6/15?",
+
+        opciones: [
+            "2",
+            "3",
+            "4",
+            "5"
+        ],
+
+        correcta: 1,
+
+        explicacion: "Multiplicamos ambos términos por 3: 2 × 3 = 6 y 5 × 3 = 15."
+    },
+
+    {
+        pregunta: "7. ¿Cómo se representa el número entero 7 como fracción?",
+
+        opciones: [
+            "7/2",
+            "2/7",
+            "7/1",
+            "1/7"
+        ],
+
+        correcta: 2,
+
+        explicacion: "Todo número entero puede escribirse como una fracción con denominador 1. Por eso, 7 = 7/1."
+    },
+
+    {
+        pregunta: "8. ¿Cuál de las siguientes parejas de fracciones es equivalente?",
+
+        opciones: [
+            "2/3 y 4/9",
+            "3/5 y 6/10",
+            "1/4 y 2/6",
+            "2/5 y 3/5"
+        ],
+
+        correcta: 1,
+
+        explicacion: "3/5 y 6/10 son equivalentes porque multiplicamos el numerador y el denominador de 3/5 por 2."
+    },
+
+    {
+        pregunta: "9. Si 4/6 = x/12, ¿cuál es el valor de x?",
+
+        opciones: [
+            "4",
+            "6",
+            "8",
+            "10"
+        ],
+
+        correcta: 2,
+
+        explicacion: "El denominador 6 se multiplicó por 2 para obtener 12. Entonces, el numerador 4 también se multiplica por 2: x = 8."
+    },
+
+    {
+        pregunta: "10. ¿Cuál es la fracción equivalente más simple de 15/20?",
+
+        opciones: [
+            "5/10",
+            "3/4",
+            "4/5",
+            "2/3"
+        ],
+
+        correcta: 1,
+
+        explicacion: "Dividimos el numerador y el denominador entre 5: 15/20 = 3/4."
+    }
+
+];
+
+
+// ======================================
+// 3. VARIABLES DEL CUESTIONARIO
+// ======================================
+
+let preguntaActual = 0;
+
+let aciertos = 0;
+
+let respondida = false;
+
+
+// ======================================
+// 4. MOSTRAR PREGUNTA
+// ======================================
+
+function mostrarPregunta(){
+
+    const box = document.getElementById("quizBox");
+
+    const p = preguntas[preguntaActual];
+
+    respondida = false;
+
+    const progreso =
+        (preguntaActual / preguntas.length) * 100;
+
+    box.innerHTML = `
+
+        <div class="quiz-info">
+
+            <strong>
+                Pregunta ${preguntaActual + 1} de ${preguntas.length}
+            </strong>
+
+            <span>
+                Aciertos: ${aciertos}
+            </span>
+
+        </div>
+
+        <div class="quiz-progress">
+
+            <div
+                class="quiz-progress-bar"
+                style="width:${progreso}%"
+            ></div>
+
+        </div>
+
+        <h3>${p.pregunta}</h3>
+
+        <div class="opts">
+
+            ${p.opciones.map((opcion, i) => `
+
+                <button
+                    type="button"
+                    class="quiz-option"
+                    onclick="responder(${i})"
+                >
+
+                    ${String.fromCharCode(65 + i)}. ${opcion}
+
+                </button>
+
+            `).join("")}
+
+        </div>
+
+        <div
+            id="quizFeedback"
+            class="quiz-feedback"
+            aria-live="polite"
+        ></div>
+
+        <div id="quizNext"></div>
+
+    `;
+
 }
 
-let n2=n*2
-let d2=d*2
 
-res.innerHTML="Una fracción equivalente es: <b>"+n2+"/"+d2+"</b>"
+// ======================================
+// 5. VALIDAR RESPUESTA
+// ======================================
+
+function responder(opcionElegida){
+
+    if(respondida) return;
+
+    respondida = true;
+
+    const p = preguntas[preguntaActual];
+
+    const botones =
+        document.querySelectorAll(".quiz-option");
+
+    const feedback =
+        document.getElementById("quizFeedback");
+
+    botones.forEach((boton, indice) => {
+
+        boton.disabled = true;
+
+        if(indice === p.correcta){
+            boton.classList.add("correct");
+        }
+
+        if(indice === opcionElegida &&
+           opcionElegida !== p.correcta){
+
+            boton.classList.add("incorrect");
+
+        }
+
+    });
+
+
+    if(opcionElegida === p.correcta){
+
+        aciertos++;
+
+        feedback.innerHTML = `
+
+            <p class="ok">
+                <strong>¡Correcto! Excelente trabajo.</strong>
+            </p>
+
+            <p>${p.explicacion}</p>
+
+        `;
+
+    }else{
+
+        feedback.innerHTML = `
+
+            <p class="warn">
+                <strong>Respuesta incorrecta.</strong>
+            </p>
+
+            <p>${p.explicacion}</p>
+
+        `;
+
+    }
+
+
+    const siguiente =
+        document.getElementById("quizNext");
+
+    siguiente.innerHTML = `
+
+        <button
+            type="button"
+            class="btn"
+            onclick="siguientePregunta()"
+        >
+
+            ${preguntaActual === preguntas.length - 1
+                ? "Ver calificación final"
+                : "Siguiente pregunta →"}
+
+        </button>
+
+    `;
 
 }
 
-function quiz(btn,correct){
 
-if(correct){
+// ======================================
+// 6. SIGUIENTE PREGUNTA
+// ======================================
 
-btn.classList.add("btn-ok")
+function siguientePregunta(){
 
-}else{
+    preguntaActual++;
 
-btn.classList.add("btn-bad")
+    if(preguntaActual < preguntas.length){
+
+        mostrarPregunta();
+
+    }else{
+
+        mostrarResultado();
+
+    }
 
 }
 
+
+// ======================================
+// 7. MOSTRAR RESULTADO FINAL
+// ======================================
+
+function mostrarResultado(){
+
+    const box = document.getElementById("quizBox");
+
+    const porcentaje = Math.round(
+        (aciertos / preguntas.length) * 100
+    );
+
+    let mensaje = "";
+
+    if(porcentaje === 100){
+
+        mensaje = "¡Excelente! Dominas las equivalencias entre fracciones.";
+
+    }else if(porcentaje >= 80){
+
+        mensaje = "¡Muy bien! Tienes un buen dominio del tema.";
+
+    }else if(porcentaje >= 60){
+
+        mensaje = "Buen esfuerzo. Conviene reforzar algunos conceptos.";
+
+    }else{
+
+        mensaje = "Te recomendamos repasar el contenido y volver a intentarlo.";
+
+    }
+
+    box.innerHTML = `
+
+        <div class="quiz-result">
+
+            <h3>¡Evaluación terminada!</h3>
+
+            <p>Tu calificación es:</p>
+
+            <div class="quiz-score">
+                ${porcentaje}/100
+            </div>
+
+            <p>
+                Respuestas correctas:
+                <strong>${aciertos} de ${preguntas.length}</strong>
+            </p>
+
+            <p class="feedback">
+                ${mensaje}
+            </p>
+
+            <button
+                type="button"
+                class="btn"
+                onclick="reiniciarQuiz()"
+            >
+
+                Volver a intentar
+
+            </button>
+
+        </div>
+
+    `;
+
 }
+
+
+// ======================================
+// 8. REINICIAR CUESTIONARIO
+// ======================================
+
+function reiniciarQuiz(){
+
+    preguntaActual = 0;
+
+    aciertos = 0;
+
+    respondida = false;
+
+    mostrarPregunta();
+
+}
+
+
+// ======================================
+// 9. INICIAR MINI QUIZ
+// ======================================
+
+mostrarPregunta();
+
 
 </script>
 
 </body>
 </html>
+```
