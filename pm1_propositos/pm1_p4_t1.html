@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,88 +8,147 @@
 <link rel="stylesheet" href="../assets/style.css" />
 
 <style>
-
 .mini-note{
-margin-top:12px;
-padding:12px;
-border-radius:16px;
-border:1px solid rgba(124,58,237,.35);
-background:rgba(124,58,237,.10);
-color:rgba(255,255,255,.86);
+    margin-top:12px;
+    padding:12px;
+    border-radius:16px;
+    border:1px solid rgba(124,58,237,.35);
+    background:rgba(124,58,237,.10);
+    color:rgba(255,255,255,.86);
 }
 
 .grid2{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:14px;
-margin-top:14px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:14px;
 }
 
 @media (max-width:860px){
-.grid2{grid-template-columns:1fr;}
+    .grid2{grid-template-columns:1fr;}
 }
 
 .panel{
-border:1px solid var(--line);
-background:rgba(255,255,255,.05);
-border-radius:16px;
-padding:14px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.05);
+    border-radius:16px;
+    padding:14px;
 }
 
 .mono{
-font-family:ui-monospace,monospace;
+    font-family:ui-monospace,monospace;
 }
 
 .tool{
-margin-top:14px;
-border:1px solid var(--line);
-background:rgba(255,255,255,.05);
-border-radius:16px;
-padding:14px;
+    margin-top:14px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.05);
+    border-radius:16px;
+    padding:14px;
 }
 
 .input{
-padding:10px 12px;
-border-radius:14px;
-border:1px solid rgba(255,255,255,.14);
-background:rgba(255,255,255,.06);
-color:rgba(255,255,255,.9);
-outline:none;
-width:120px;
+    padding:10px 12px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);
+    color:rgba(255,255,255,.9);
+    outline:none;
+    width:120px;
 }
 
 .row{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-top:10px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
 }
 
 .feedback{
-margin-top:10px;
-color:var(--muted);
+    margin-top:10px;
+    color:var(--muted);
 }
 
 .ok{color:#4ade80;}
 .warn{color:#fbbf24;}
 
 .quiz{
-margin-top:16px;
-border:1px solid var(--line);
-background:rgba(255,255,255,.05);
-border-radius:16px;
-padding:14px;
+    margin-top:16px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.05);
+    border-radius:16px;
+    padding:18px;
 }
 
 .opts{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-top:8px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:14px;
 }
 
-.btn-ok{background:rgba(34,197,94,.2);}
-.btn-bad{background:rgba(239,68,68,.2);}
+.quiz-option{
+    width:100%;
+    text-align:left;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.06);
+    color:inherit;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quiz-option:hover:not(:disabled){
+    background:rgba(124,58,237,.18);
+    border-color:#8b5cf6;
+}
+
+.quiz-option:disabled{
+    cursor:not-allowed;
+    opacity:.85;
+}
+
+.quiz-option.correct{
+    background:rgba(34,197,94,.18);
+    border-color:#4ade80;
+}
+
+.quiz-option.incorrect{
+    background:rgba(239,68,68,.18);
+    border-color:#f87171;
+}
+
+.quiz-progress{
+    height:8px;
+    background:rgba(255,255,255,.10);
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.quiz-progress-bar{
+    height:100%;
+    width:0%;
+    background:#8b5cf6;
+    transition:width .3s;
+}
+
+.quiz-result{
+    text-align:center;
+    padding:15px 5px;
+}
+
+.quiz-result h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.quiz-score{
+    font-size:36px;
+    font-weight:800;
+    margin:15px 0;
+}
 
 </style>
 </head>
@@ -131,6 +191,7 @@ margin-top:8px;
 <div class="hero-card">
 
 <p class="badge">PM I · Propósito 1</p>
+
 <h1 class="title">Unidad y números racionales como fracciones</h1>
 
 <p class="subtitle">
@@ -144,7 +205,6 @@ Comprender cómo una unidad puede dividirse en partes iguales para representar n
 
 </div>
 </section>
-
 
 <section class="topic">
 <div class="topic-card">
@@ -180,7 +240,7 @@ Forma general:
 <span class="mono">a / b</span>
 <br><br>
 
-donde:
+Donde:
 <ul>
 <li><strong>a</strong> = numerador</li>
 <li><strong>b</strong> = denominador</li>
@@ -197,7 +257,6 @@ donde:
 <p>
 Indica cuántas partes se toman de la unidad.
 </p>
-
 <p class="mono">
 Ejemplo: 3/4 → se toman 3 partes.
 </p>
@@ -208,7 +267,6 @@ Ejemplo: 3/4 → se toman 3 partes.
 <p>
 Indica en cuántas partes iguales se divide la unidad.
 </p>
-
 <p class="mono">
 Ejemplo: 3/4 → la unidad se divide en 4 partes.
 </p>
@@ -219,7 +277,6 @@ Ejemplo: 3/4 → la unidad se divide en 4 partes.
 <h2>4) Ejemplos de números racionales</h2>
 
 <div class="panel">
-
 <ul>
 <li class="mono">1/2</li>
 <li class="mono">3/4</li>
@@ -228,21 +285,18 @@ Ejemplo: 3/4 → la unidad se divide en 4 partes.
 </ul>
 
 <p>
-Todos estos números representan partes de una unidad.
+Todos estos números son racionales porque pueden expresarse como el cociente de dos números enteros, con denominador distinto de cero.
 </p>
-
 </div>
 
 <h2>5) Interpretación visual</h2>
 
 <div class="mini-note">
-
-Si una pizza se divide en 8 partes:
+Si una pizza se divide en 8 partes iguales:
 
 <span class="mono">3/8</span>
 
 significa que tomamos 3 de esas 8 partes.
-
 </div>
 
 <h2>6) Herramienta interactiva</h2>
@@ -252,22 +306,23 @@ significa que tomamos 3 de esas 8 partes.
 <div class="tool">
 
 <div class="row">
+<input type="number" id="num" class="input" placeholder="Numerador" step="1">
+<input type="number" id="den" class="input" placeholder="Denominador" step="1">
 
-<input id="num" class="input" placeholder="numerador">
-<input id="den" class="input" placeholder="denominador">
-
-<button class="btn" onclick="interpretar()">Interpretar</button>
-
+<button type="button" class="btn" onclick="interpretar()">Interpretar</button>
 </div>
 
-<div class="feedback" id="resultado"></div>
+<div class="feedback" id="resultado" aria-live="polite"></div>
 
 </div>
 
 <h2 style="margin-top:22px;">7) Mini-quiz</h2>
 
-<div class="quiz" id="quizBox"></div>
+<p>Selecciona la respuesta correcta en cada pregunta. Al finalizar conocerás tu resultado.</p>
 
+<div class="quiz" id="quizBox" aria-live="polite">
+<p>Cargando cuestionario...</p>
+</div>
 
 <section class="video-block">
 
@@ -298,9 +353,7 @@ Comprender cómo se representan partes de una unidad mediante fracciones.
 </ul>
 
 </div>
-
 </div>
-
 </section>
 
 <div class="search-wrap">
@@ -322,7 +375,8 @@ Comprender cómo se representan partes de una unidad mediante fracciones.
 
 <a class="yt-link"
 href="https://www.youtube.com/@JBMATH"
-target="_blank">
+target="_blank"
+rel="noopener noreferrer">
 
 <svg class="yt-icon" viewBox="0 0 24 24">
 <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.7 12 4.7 12 4.7s-5.7 0-7.5.4A3 3 0 0 0 2.4 7.2 31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.4 7.5.4 7.5.4s5.7 0 7.5-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8z"/>
@@ -330,34 +384,335 @@ target="_blank">
 </svg>
 
 </a>
-
 </div>
 </footer>
 
 <script>
 
+// ======================================
+// 1. HERRAMIENTA PARA INTERPRETAR FRACCIONES
+// ======================================
+
 function interpretar(){
 
-let n=document.getElementById("num").value
-let d=document.getElementById("den").value
+    const nTexto = document.getElementById("num").value.trim();
+    const dTexto = document.getElementById("den").value.trim();
 
-let res=document.getElementById("resultado")
+    const res = document.getElementById("resultado");
 
-if(n==""||d==""){
-res.innerHTML="Escribe numerador y denominador"
-return
+    if(nTexto === "" || dTexto === ""){
+        res.textContent = "Escribe el numerador y el denominador.";
+        res.className = "feedback warn";
+        return;
+    }
+
+    const n = Number(nTexto);
+    const d = Number(dTexto);
+
+    if(!Number.isInteger(n) || !Number.isInteger(d)){
+        res.textContent = "Escribe números enteros.";
+        res.className = "feedback warn";
+        return;
+    }
+
+    if(d === 0){
+        res.textContent = "El denominador no puede ser cero.";
+        res.className = "feedback warn";
+        return;
+    }
+
+    res.className = "feedback ok";
+
+    res.innerHTML =
+        "La fracción <strong>" + n + "/" + d +
+        "</strong> representa " + n +
+        " partes de una unidad dividida en " + d +
+        " partes iguales.";
 }
 
-if(d==0){
-res.innerHTML="El denominador no puede ser 0"
-return
+
+// ======================================
+// 2. PREGUNTAS DEL MINI-QUIZ
+// ======================================
+
+const preguntas = [
+
+    {
+        pregunta: "1. ¿Qué representa el denominador de una fracción?",
+
+        opciones: [
+            "Las partes que se toman.",
+            "Las partes iguales en que se divide la unidad.",
+            "El resultado de una multiplicación."
+        ],
+
+        correcta: 1,
+
+        explicacion: "El denominador indica en cuántas partes iguales se divide la unidad."
+    },
+
+    {
+        pregunta: "2. En la fracción 3/8, ¿qué representa el número 3?",
+
+        opciones: [
+            "Las partes que se toman.",
+            "Las partes totales de la unidad.",
+            "El número de unidades."
+        ],
+
+        correcta: 0,
+
+        explicacion: "El numerador indica cuántas partes estamos tomando."
+    },
+
+    {
+        pregunta: "3. ¿Cuál de las siguientes fracciones no es válida?",
+
+        opciones: [
+            "2/5",
+            "7/3",
+            "4/0"
+        ],
+
+        correcta: 2,
+
+        explicacion: "Una fracción no puede tener denominador igual a cero."
+    }
+
+];
+
+
+// ======================================
+// 3. VARIABLES DEL CUESTIONARIO
+// ======================================
+
+let preguntaActual = 0;
+let aciertos = 0;
+let respondida = false;
+
+
+// ======================================
+// 4. MOSTRAR PREGUNTA
+// ======================================
+
+function mostrarPregunta(){
+
+    const box = document.getElementById("quizBox");
+
+    const p = preguntas[preguntaActual];
+
+    respondida = false;
+
+    const progreso = (preguntaActual / preguntas.length) * 100;
+
+    box.innerHTML = `
+
+        <div>
+            <strong>Pregunta ${preguntaActual + 1} de ${preguntas.length}</strong>
+        </div>
+
+        <div class="quiz-progress">
+            <div class="quiz-progress-bar" style="width:${progreso}%"></div>
+        </div>
+
+        <h3>${p.pregunta}</h3>
+
+        <div class="opts">
+
+            ${p.opciones.map((opcion, i) => `
+                <button
+                    type="button"
+                    class="quiz-option"
+                    onclick="responder(${i})">
+
+                    ${String.fromCharCode(65 + i)}. ${opcion}
+
+                </button>
+            `).join("")}
+
+        </div>
+
+        <div id="quizFeedback" class="feedback"></div>
+
+        <div id="quizNext"></div>
+
+    `;
 }
 
-res.innerHTML="La fracción <b>"+n+"/"+d+"</b> representa "+n+" partes de una unidad dividida en "+d+" partes iguales."
+
+// ======================================
+// 5. VALIDAR RESPUESTA
+// ======================================
+
+function responder(opcionElegida){
+
+    if(respondida) return;
+
+    respondida = true;
+
+    const p = preguntas[preguntaActual];
+
+    const botones = document.querySelectorAll(".quiz-option");
+
+    const feedback = document.getElementById("quizFeedback");
+
+    botones.forEach((boton, indice) => {
+
+        boton.disabled = true;
+
+        if(indice === p.correcta){
+            boton.classList.add("correct");
+        }
+
+        if(indice === opcionElegida && opcionElegida !== p.correcta){
+            boton.classList.add("incorrect");
+        }
+
+    });
+
+    if(opcionElegida === p.correcta){
+
+        aciertos++;
+
+        feedback.innerHTML = `
+            <p class="ok"><strong>¡Correcto! Excelente trabajo.</strong></p>
+            <p>${p.explicacion}</p>
+        `;
+
+    }else{
+
+        feedback.innerHTML = `
+            <p class="warn"><strong>Respuesta incorrecta.</strong></p>
+            <p>${p.explicacion}</p>
+        `;
+
+    }
+
+    const siguiente = document.getElementById("quizNext");
+
+    siguiente.innerHTML = `
+
+        <button
+            type="button"
+            class="btn"
+            onclick="siguientePregunta()">
+
+            ${preguntaActual === preguntas.length - 1
+                ? "Ver resultado"
+                : "Siguiente pregunta →"}
+
+        </button>
+
+    `;
 
 }
+
+
+// ======================================
+// 6. SIGUIENTE PREGUNTA
+// ======================================
+
+function siguientePregunta(){
+
+    preguntaActual++;
+
+    if(preguntaActual < preguntas.length){
+
+        mostrarPregunta();
+
+    }else{
+
+        mostrarResultado();
+
+    }
+
+}
+
+
+// ======================================
+// 7. MOSTRAR CALIFICACIÓN FINAL
+// ======================================
+
+function mostrarResultado(){
+
+    const box = document.getElementById("quizBox");
+
+    const porcentaje = Math.round(
+        (aciertos / preguntas.length) * 100
+    );
+
+    let mensaje = "";
+
+    if(porcentaje === 100){
+
+        mensaje = "¡Excelente! Dominas el tema de números racionales.";
+
+    }else if(porcentaje >= 60){
+
+        mensaje = "¡Buen trabajo! Sigue practicando para mejorar.";
+
+    }else{
+
+        mensaje = "Te recomendamos repasar el contenido y volver a intentarlo.";
+
+    }
+
+    box.innerHTML = `
+
+        <div class="quiz-result">
+
+            <h3>¡Quiz terminado!</h3>
+
+            <p>Tu resultado es:</p>
+
+            <div class="quiz-score">${porcentaje}%</div>
+
+            <p>
+                Respuestas correctas:
+                <strong>${aciertos} de ${preguntas.length}</strong>
+            </p>
+
+            <p class="feedback">${mensaje}</p>
+
+            <button
+                type="button"
+                class="btn"
+                onclick="reiniciarQuiz()">
+
+                Volver a intentar
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+// ======================================
+// 8. REINICIAR CUESTIONARIO
+// ======================================
+
+function reiniciarQuiz(){
+
+    preguntaActual = 0;
+    aciertos = 0;
+    respondida = false;
+
+    mostrarPregunta();
+
+}
+
+
+// ======================================
+// 9. INICIAR MINI-QUIZ AUTOMÁTICAMENTE
+// ======================================
+
+mostrarPregunta();
 
 </script>
 
 </body>
 </html>
+```
