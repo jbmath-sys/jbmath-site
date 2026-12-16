@@ -2,12 +2,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Unidad y números racionales como fracciones | JBMATH</title>
-<link rel="stylesheet" href="../assets/style.css" />
+
+<link rel="stylesheet" href="../assets/style.css">
 
 <style>
+
+/* ==================================
+   ESTILOS GENERALES
+================================== */
+
 .mini-note{
     margin-top:12px;
     padding:12px;
@@ -24,8 +31,10 @@
     margin-top:14px;
 }
 
-@media (max-width:860px){
-    .grid2{grid-template-columns:1fr;}
+@media(max-width:860px){
+    .grid2{
+        grid-template-columns:1fr;
+    }
 }
 
 .panel{
@@ -38,6 +47,10 @@
 .mono{
     font-family:ui-monospace,monospace;
 }
+
+/* ==================================
+   HERRAMIENTA DE FRACCIONES
+================================== */
 
 .tool{
     margin-top:14px;
@@ -69,8 +82,17 @@
     color:var(--muted);
 }
 
-.ok{color:#4ade80;}
-.warn{color:#fbbf24;}
+.ok{
+    color:#4ade80;
+}
+
+.warn{
+    color:#fbbf24;
+}
+
+/* ==================================
+   MINI QUIZ
+================================== */
 
 .quiz{
     margin-top:16px;
@@ -78,6 +100,12 @@
     background:rgba(255,255,255,.05);
     border-radius:16px;
     padding:18px;
+}
+
+.quiz h3{
+    margin-top:15px;
+    margin-bottom:12px;
+    line-height:1.5;
 }
 
 .opts{
@@ -90,23 +118,25 @@
 .quiz-option{
     width:100%;
     text-align:left;
-    padding:12px 14px;
+    padding:13px 15px;
     border-radius:12px;
     border:1px solid var(--line);
     background:rgba(255,255,255,.06);
     color:inherit;
     cursor:pointer;
-    transition:.2s;
+    transition:all .2s;
+    font-size:15px;
 }
 
 .quiz-option:hover:not(:disabled){
     background:rgba(124,58,237,.18);
     border-color:#8b5cf6;
+    transform:translateY(-1px);
 }
 
 .quiz-option:disabled{
     cursor:not-allowed;
-    opacity:.85;
+    opacity:.9;
 }
 
 .quiz-option.correct{
@@ -129,7 +159,6 @@
 
 .quiz-progress-bar{
     height:100%;
-    width:0%;
     background:#8b5cf6;
     transition:width .3s;
 }
@@ -145,9 +174,31 @@
 }
 
 .quiz-score{
-    font-size:36px;
+    font-size:42px;
     font-weight:800;
     margin:15px 0;
+}
+
+.quiz-info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font-size:14px;
+    color:var(--muted);
+}
+
+.quiz-feedback{
+    padding:12px;
+    margin-top:14px;
+    border-radius:12px;
+    background:rgba(255,255,255,.04);
+}
+
+/* Accesibilidad */
+.quiz-option:focus-visible{
+    outline:2px solid #a78bfa;
+    outline-offset:3px;
 }
 
 </style>
@@ -155,15 +206,27 @@
 
 <body>
 
+<!-- ==================================
+     ENCABEZADO
+================================== -->
+
 <header class="site-header">
+
 <div class="header-inner container">
 
 <a class="brand" href="../index.html">
-<img class="brand-logo" src="../assets/imagenes/logo.png" alt="Logo JBMATH" />
+
+<img
+    class="brand-logo"
+    src="../assets/imagenes/logo.png"
+    alt="Logo JBMATH"
+>
+
 <div class="brand-text">
 <span class="brand-name">JBMATH</span>
 <span class="brand-tagline">Plataforma educativa</span>
 </div>
+
 </a>
 
 <nav class="site-nav">
@@ -175,39 +238,71 @@
 </div>
 </header>
 
+
+<!-- ==================================
+     CONTENIDO PRINCIPAL
+================================== -->
+
 <main class="container">
 
 <nav class="breadcrumbs">
+
 <a href="../index.html">Inicio</a>
 <span class="sep">›</span>
+
 <a href="../pm1_progresiones.html">Pensamiento Matemático I</a>
 <span class="sep">›</span>
+
 <span>Propósito 1</span>
 <span class="sep">›</span>
+
 <strong>Números racionales</strong>
+
 </nav>
 
+
+<!-- ==================================
+     PRESENTACIÓN DEL TEMA
+================================== -->
+
 <section class="hero">
+
 <div class="hero-card">
 
 <p class="badge">PM I · Propósito 1</p>
 
-<h1 class="title">Unidad y números racionales como fracciones</h1>
+<h1 class="title">
+Unidad y números racionales como fracciones
+</h1>
 
 <p class="subtitle">
 Comprender cómo una unidad puede dividirse en partes iguales para representar números racionales.
 </p>
 
 <div class="search-wrap">
-<a class="btn" href="pm1_p1_t14.html">← Tema anterior</a>
-<a class="btn" href="pm1_p1_t16.html">Siguiente tema →</a>
+
+<a class="btn" href="pm1_p1_t14.html">
+← Tema anterior
+</a>
+
+<a class="btn" href="pm1_p1_t16.html">
+Siguiente tema →
+</a>
+
 </div>
 
 </div>
 </section>
 
+
 <section class="topic">
+
 <div class="topic-card">
+
+
+<!-- ==================================
+     1. UNIDAD
+================================== -->
 
 <h2>1) ¿Qué es una unidad?</h2>
 
@@ -216,113 +311,212 @@ Una <strong>unidad</strong> es una cantidad completa que tomamos como referencia
 </p>
 
 <div class="mini-note">
-Ejemplos de unidad:
+
+<strong>Ejemplos de unidad:</strong>
+
 <ul>
-<li>Una pizza completa</li>
-<li>Un metro</li>
-<li>Un litro</li>
-<li>Un pastel entero</li>
+<li>Una pizza completa.</li>
+<li>Un metro.</li>
+<li>Un litro.</li>
+<li>Un pastel entero.</li>
 </ul>
+
 </div>
 
 <p>
 Cuando dividimos una unidad en partes iguales, cada parte puede representarse con una <strong>fracción</strong>.
 </p>
 
+
+<!-- ==================================
+     2. NUMEROS RACIONALES
+================================== -->
+
 <h2>2) ¿Qué es un número racional?</h2>
 
 <p>
-Un <strong>número racional</strong> es cualquier número que puede escribirse como una fracción.
+Un <strong>número racional</strong> es cualquier número que puede escribirse como una fracción de dos números enteros, donde el denominador es diferente de cero.
 </p>
 
 <div class="mini-note">
-Forma general:
-<span class="mono">a / b</span>
-<br><br>
+
+<strong>Forma general:</strong>
+
+<div class="mono">
+a / b
+</div>
+
+<br>
 
 Donde:
+
 <ul>
-<li><strong>a</strong> = numerador</li>
-<li><strong>b</strong> = denominador</li>
-<li><strong>b ≠ 0</strong></li>
+<li><strong>a</strong> = numerador.</li>
+<li><strong>b</strong> = denominador.</li>
+<li><strong>b ≠ 0</strong>.</li>
 </ul>
+
 </div>
+
+
+<!-- ==================================
+     3. ESTRUCTURA DE FRACCION
+================================== -->
 
 <h2>3) Estructura de una fracción</h2>
 
 <div class="grid2">
 
 <div class="panel">
+
 <h3>Numerador</h3>
+
 <p>
 Indica cuántas partes se toman de la unidad.
 </p>
+
 <p class="mono">
 Ejemplo: 3/4 → se toman 3 partes.
 </p>
+
 </div>
 
 <div class="panel">
+
 <h3>Denominador</h3>
+
 <p>
 Indica en cuántas partes iguales se divide la unidad.
 </p>
+
 <p class="mono">
 Ejemplo: 3/4 → la unidad se divide en 4 partes.
 </p>
+
 </div>
 
 </div>
+
+
+<!-- ==================================
+     4. EJEMPLOS
+================================== -->
 
 <h2>4) Ejemplos de números racionales</h2>
 
 <div class="panel">
+
 <ul>
 <li class="mono">1/2</li>
 <li class="mono">3/4</li>
 <li class="mono">5/3</li>
 <li class="mono">7/10</li>
+<li class="mono">-2/5</li>
 </ul>
 
 <p>
 Todos estos números son racionales porque pueden expresarse como el cociente de dos números enteros, con denominador distinto de cero.
 </p>
+
 </div>
+
+
+<!-- ==================================
+     5. INTERPRETACION
+================================== -->
 
 <h2>5) Interpretación visual</h2>
 
 <div class="mini-note">
+
 Si una pizza se divide en 8 partes iguales:
+
+<br><br>
 
 <span class="mono">3/8</span>
 
-significa que tomamos 3 de esas 8 partes.
+<br><br>
+
+Significa que tomamos 3 de esas 8 partes.
+
 </div>
+
+
+<!-- ==================================
+     6. HERRAMIENTA INTERACTIVA
+================================== -->
 
 <h2>6) Herramienta interactiva</h2>
 
-<p>Escribe un numerador y denominador para interpretar la fracción.</p>
+<p>
+Escribe un numerador y un denominador para interpretar la fracción.
+</p>
 
 <div class="tool">
 
 <div class="row">
-<input type="number" id="num" class="input" placeholder="Numerador" step="1">
-<input type="number" id="den" class="input" placeholder="Denominador" step="1">
 
-<button type="button" class="btn" onclick="interpretar()">Interpretar</button>
+<input
+    type="number"
+    id="num"
+    class="input"
+    placeholder="Numerador"
+    step="1"
+>
+
+<input
+    type="number"
+    id="den"
+    class="input"
+    placeholder="Denominador"
+    step="1"
+>
+
+<button
+    type="button"
+    class="btn"
+    onclick="interpretar()"
+>
+Interpretar
+</button>
+
 </div>
 
-<div class="feedback" id="resultado" aria-live="polite"></div>
+<div
+    class="feedback"
+    id="resultado"
+    aria-live="polite"
+></div>
 
 </div>
 
-<h2 style="margin-top:22px;">7) Mini-quiz</h2>
 
-<p>Selecciona la respuesta correcta en cada pregunta. Al finalizar conocerás tu resultado.</p>
+<!-- ==================================
+     7. MINI QUIZ
+================================== -->
 
-<div class="quiz" id="quizBox" aria-live="polite">
+<h2 style="margin-top:22px;">
+7) Mini-quiz
+</h2>
+
+<p>
+Contesta las siguientes 10 preguntas para comprobar tus conocimientos sobre la unidad y los números racionales.
+</p>
+
+<div
+    class="quiz"
+    id="quizBox"
+    aria-live="polite"
+>
+
 <p>Cargando cuestionario...</p>
+
 </div>
+
+
+<!-- ==================================
+     8. VIDEO
+================================== -->
 
 <section class="video-block">
 
@@ -331,33 +525,51 @@ significa que tomamos 3 de esas 8 partes.
 <div class="video-grid">
 
 <div class="video-frame">
+
 <iframe
-src="https://www.youtube.com/embed/BrAs6Tz3ZUE"
-title="Números racionales"
-frameborder="0"
-allowfullscreen>
+    src="https://www.youtube.com/embed/BrAs6Tz3ZUE"
+    title="Números racionales"
+    frameborder="0"
+    loading="lazy"
+    allowfullscreen
+>
 </iframe>
+
 </div>
 
 <div class="video-meta">
 
 <p class="video-mini">
+
 <strong>Objetivo:</strong>
+
 Comprender cómo se representan partes de una unidad mediante fracciones.
+
 </p>
 
 <ul class="video-points">
-<li>Concepto de unidad</li>
-<li>Estructura de una fracción</li>
-<li>Números racionales</li>
+<li>Concepto de unidad.</li>
+<li>Estructura de una fracción.</li>
+<li>Números racionales.</li>
 </ul>
 
 </div>
+
 </div>
+
 </section>
 
+
+<!-- ==================================
+     NAVEGACION
+================================== -->
+
 <div class="search-wrap">
-<a class="btn" href="pm1_p1_t16.html">Ir al siguiente tema →</a>
+
+<a class="btn" href="pm1_p1_t16.html">
+Ir al siguiente tema →
+</a>
+
 </div>
 
 </div>
@@ -365,29 +577,53 @@ Comprender cómo se representan partes de una unidad mediante fracciones.
 
 </main>
 
+
+<!-- ==================================
+     PIE DE PAGINA
+================================== -->
+
 <footer class="site-footer">
+
 <div class="container footer-inner">
 
 <div class="footer-copy">
+
 <p>© 2025 Profe JB — JBMATH</p>
-<p class="muted">Hecho con café y números.</p>
+
+<p class="muted">
+Hecho con café y números.
+</p>
+
 </div>
 
-<a class="yt-link"
-href="https://www.youtube.com/@JBMATH"
-target="_blank"
-rel="noopener noreferrer">
+<a
+    class="yt-link"
+    href="https://www.youtube.com/@JBMATH"
+    target="_blank"
+    rel="noopener noreferrer"
+>
 
 <svg class="yt-icon" viewBox="0 0 24 24">
+
 <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.7 12 4.7 12 4.7s-5.7 0-7.5.4A3 3 0 0 0 2.4 7.2 31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.4 7.5.4 7.5.4s5.7 0 7.5-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8z"/>
+
 <path d="M10 15.5v-7l6 3.5-6 3.5z" fill="currentColor"/>
+
 </svg>
 
 </a>
+
 </div>
+
 </footer>
 
+
+<!-- ==================================
+     JAVASCRIPT
+================================== -->
+
 <script>
+
 
 // ======================================
 // 1. HERRAMIENTA PARA INTERPRETAR FRACCIONES
@@ -428,6 +664,7 @@ function interpretar(){
         "</strong> representa " + n +
         " partes de una unidad dividida en " + d +
         " partes iguales.";
+
 }
 
 
@@ -438,12 +675,28 @@ function interpretar(){
 const preguntas = [
 
     {
-        pregunta: "1. ¿Qué representa el denominador de una fracción?",
+        pregunta: "1. ¿Qué es una unidad?",
+
+        opciones: [
+            "Una cantidad completa tomada como referencia.",
+            "Una parte de una cantidad.",
+            "Un número decimal.",
+            "Una operación matemática."
+        ],
+
+        correcta: 0,
+
+        explicacion: "Una unidad es una cantidad completa que utilizamos como referencia para medir o comparar."
+    },
+
+    {
+        pregunta: "2. ¿Qué representa el denominador de una fracción?",
 
         opciones: [
             "Las partes que se toman.",
             "Las partes iguales en que se divide la unidad.",
-            "El resultado de una multiplicación."
+            "El resultado de una división.",
+            "La cantidad de unidades completas."
         ],
 
         correcta: 1,
@@ -452,31 +705,123 @@ const preguntas = [
     },
 
     {
-        pregunta: "2. En la fracción 3/8, ¿qué representa el número 3?",
+        pregunta: "3. En la fracción 5/8, ¿qué representa el número 5?",
 
         opciones: [
+            "Las partes totales.",
+            "El número de unidades.",
             "Las partes que se toman.",
-            "Las partes totales de la unidad.",
-            "El número de unidades."
-        ],
-
-        correcta: 0,
-
-        explicacion: "El numerador indica cuántas partes estamos tomando."
-    },
-
-    {
-        pregunta: "3. ¿Cuál de las siguientes fracciones no es válida?",
-
-        opciones: [
-            "2/5",
-            "7/3",
-            "4/0"
+            "El denominador."
         ],
 
         correcta: 2,
 
-        explicacion: "Una fracción no puede tener denominador igual a cero."
+        explicacion: "El numerador indica cuántas partes de la unidad estamos tomando."
+    },
+
+    {
+        pregunta: "4. ¿Cuál de las siguientes fracciones no es válida?",
+
+        opciones: [
+            "3/5",
+            "7/4",
+            "9/2",
+            "4/0"
+        ],
+
+        correcta: 3,
+
+        explicacion: "El denominador de una fracción nunca puede ser cero."
+    },
+
+    {
+        pregunta: "5. Si una pizza se divide en 8 partes iguales y tomamos 3, ¿qué fracción representa la parte tomada?",
+
+        opciones: [
+            "8/3",
+            "3/8",
+            "5/8",
+            "3/5"
+        ],
+
+        correcta: 1,
+
+        explicacion: "Tomamos 3 partes de un total de 8. Por eso la fracción es 3/8."
+    },
+
+    {
+        pregunta: "6. ¿Cuál de las siguientes fracciones representa una cantidad mayor que la unidad?",
+
+        opciones: [
+            "2/5",
+            "3/4",
+            "7/3",
+            "1/2"
+        ],
+
+        correcta: 2,
+
+        explicacion: "Una fracción es mayor que la unidad cuando el numerador es mayor que el denominador."
+    },
+
+    {
+        pregunta: "7. ¿Qué fracción representa la mitad de una unidad?",
+
+        opciones: [
+            "1/2",
+            "1/3",
+            "2/3",
+            "3/4"
+        ],
+
+        correcta: 0,
+
+        explicacion: "La mitad se representa mediante 1/2: una de dos partes iguales."
+    },
+
+    {
+        pregunta: "8. ¿Cuál de estas fracciones es equivalente a 1/2?",
+
+        opciones: [
+            "2/3",
+            "3/6",
+            "4/6",
+            "5/8"
+        ],
+
+        correcta: 1,
+
+        explicacion: "3/6 es equivalente a 1/2 porque al dividir numerador y denominador entre 3 obtenemos 1/2."
+    },
+
+    {
+        pregunta: "9. ¿Cuál de los siguientes números es racional?",
+
+        opciones: [
+            "√2",
+            "π",
+            "0.75",
+            "√3"
+        ],
+
+        correcta: 2,
+
+        explicacion: "0.75 es racional porque puede expresarse como una fracción: 75/100 o 3/4."
+    },
+
+    {
+        pregunta: "10. ¿Cómo se representa el número entero 3 como fracción?",
+
+        opciones: [
+            "3/2",
+            "3/1",
+            "1/3",
+            "2/3"
+        ],
+
+        correcta: 1,
+
+        explicacion: "Todo número entero puede expresarse como una fracción cuyo denominador es 1. Por ejemplo, 3 = 3/1."
     }
 
 ];
@@ -487,7 +832,9 @@ const preguntas = [
 // ======================================
 
 let preguntaActual = 0;
+
 let aciertos = 0;
+
 let respondida = false;
 
 
@@ -503,16 +850,30 @@ function mostrarPregunta(){
 
     respondida = false;
 
-    const progreso = (preguntaActual / preguntas.length) * 100;
+    const progreso =
+        (preguntaActual / preguntas.length) * 100;
 
     box.innerHTML = `
 
-        <div>
-            <strong>Pregunta ${preguntaActual + 1} de ${preguntas.length}</strong>
+        <div class="quiz-info">
+
+            <strong>
+                Pregunta ${preguntaActual + 1} de ${preguntas.length}
+            </strong>
+
+            <span>
+                Aciertos: ${aciertos}
+            </span>
+
         </div>
 
         <div class="quiz-progress">
-            <div class="quiz-progress-bar" style="width:${progreso}%"></div>
+
+            <div
+                class="quiz-progress-bar"
+                style="width:${progreso}%"
+            ></div>
+
         </div>
 
         <h3>${p.pregunta}</h3>
@@ -520,23 +881,31 @@ function mostrarPregunta(){
         <div class="opts">
 
             ${p.opciones.map((opcion, i) => `
+
                 <button
                     type="button"
                     class="quiz-option"
-                    onclick="responder(${i})">
+                    onclick="responder(${i})"
+                >
 
                     ${String.fromCharCode(65 + i)}. ${opcion}
 
                 </button>
+
             `).join("")}
 
         </div>
 
-        <div id="quizFeedback" class="feedback"></div>
+        <div
+            id="quizFeedback"
+            class="quiz-feedback"
+            aria-live="polite"
+        ></div>
 
         <div id="quizNext"></div>
 
     `;
+
 }
 
 
@@ -552,53 +921,74 @@ function responder(opcionElegida){
 
     const p = preguntas[preguntaActual];
 
-    const botones = document.querySelectorAll(".quiz-option");
+    const botones =
+        document.querySelectorAll(".quiz-option");
 
-    const feedback = document.getElementById("quizFeedback");
+    const feedback =
+        document.getElementById("quizFeedback");
 
     botones.forEach((boton, indice) => {
 
         boton.disabled = true;
 
         if(indice === p.correcta){
+
             boton.classList.add("correct");
+
         }
 
-        if(indice === opcionElegida && opcionElegida !== p.correcta){
+        if(indice === opcionElegida &&
+           opcionElegida !== p.correcta){
+
             boton.classList.add("incorrect");
+
         }
 
     });
+
 
     if(opcionElegida === p.correcta){
 
         aciertos++;
 
         feedback.innerHTML = `
-            <p class="ok"><strong>¡Correcto! Excelente trabajo.</strong></p>
+
+            <p class="ok">
+                <strong>¡Correcto! Excelente trabajo.</strong>
+            </p>
+
             <p>${p.explicacion}</p>
+
         `;
 
     }else{
 
         feedback.innerHTML = `
-            <p class="warn"><strong>Respuesta incorrecta.</strong></p>
+
+            <p class="warn">
+                <strong>Respuesta incorrecta.</strong>
+            </p>
+
             <p>${p.explicacion}</p>
+
         `;
 
     }
 
-    const siguiente = document.getElementById("quizNext");
+
+    const siguiente =
+        document.getElementById("quizNext");
 
     siguiente.innerHTML = `
 
         <button
             type="button"
             class="btn"
-            onclick="siguientePregunta()">
+            onclick="siguientePregunta()"
+        >
 
             ${preguntaActual === preguntas.length - 1
-                ? "Ver resultado"
+                ? "Ver calificación final"
                 : "Siguiente pregunta →"}
 
         </button>
@@ -630,7 +1020,7 @@ function siguientePregunta(){
 
 
 // ======================================
-// 7. MOSTRAR CALIFICACIÓN FINAL
+// 7. MOSTRAR RESULTADO FINAL
 // ======================================
 
 function mostrarResultado(){
@@ -647,9 +1037,13 @@ function mostrarResultado(){
 
         mensaje = "¡Excelente! Dominas el tema de números racionales.";
 
+    }else if(porcentaje >= 80){
+
+        mensaje = "¡Muy bien! Tienes un buen dominio del tema.";
+
     }else if(porcentaje >= 60){
 
-        mensaje = "¡Buen trabajo! Sigue practicando para mejorar.";
+        mensaje = "Buen esfuerzo. Conviene reforzar algunos conceptos.";
 
     }else{
 
@@ -661,23 +1055,28 @@ function mostrarResultado(){
 
         <div class="quiz-result">
 
-            <h3>¡Quiz terminado!</h3>
+            <h3>¡Evaluación terminada!</h3>
 
-            <p>Tu resultado es:</p>
+            <p>Tu calificación es:</p>
 
-            <div class="quiz-score">${porcentaje}%</div>
+            <div class="quiz-score">
+                ${porcentaje}/100
+            </div>
 
             <p>
                 Respuestas correctas:
                 <strong>${aciertos} de ${preguntas.length}</strong>
             </p>
 
-            <p class="feedback">${mensaje}</p>
+            <p class="feedback">
+                ${mensaje}
+            </p>
 
             <button
                 type="button"
                 class="btn"
-                onclick="reiniciarQuiz()">
+                onclick="reiniciarQuiz()"
+            >
 
                 Volver a intentar
 
@@ -697,7 +1096,9 @@ function mostrarResultado(){
 function reiniciarQuiz(){
 
     preguntaActual = 0;
+
     aciertos = 0;
+
     respondida = false;
 
     mostrarPregunta();
@@ -710,6 +1111,7 @@ function reiniciarQuiz(){
 // ======================================
 
 mostrarPregunta();
+
 
 </script>
 
