@@ -2,1453 +2,985 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprende a simplificar fracciones mediante divisores comunes y el máximo común divisor.">
+    <title>Simplificación de fracciones | JBMATH</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- IMPORTANTE: La página está dentro de pm1_propositos -->
+    <link rel="stylesheet" href="../assets/style.css">
 
-<title>Simplificación de fracciones | JBMATH</title>
+    <!-- Estilos complementarios de esta página -->
+    <style>
+        :root {
+            --jb-orange: #ff6b1a;
+            --jb-black: #171717;
+            --jb-gray: #666;
+            --jb-light: #f5f5f5;
+            --jb-border: #e5e5e5;
+            --jb-green: #16834a;
+            --jb-red: #c93636;
+        }
 
-<link rel="stylesheet" href="assets/style.css">
+        * {
+            box-sizing: border-box;
+        }
 
-<style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--jb-black);
+            background: #fff;
+            line-height: 1.7;
+        }
 
-/* ==================================
-   ESTILOS DEL TEMA
-================================== */
+        a {
+            color: inherit;
+        }
 
-.mini-note{
-    margin-top:12px;
-    padding:12px;
-    border-radius:16px;
-    border:1px solid rgba(124,58,237,.35);
-    background:rgba(124,58,237,.10);
-    color:rgba(255,255,255,.86);
-}
+        .container {
+            width: min(1100px, 92%);
+            margin: auto;
+        }
 
-.grid2{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-    margin-top:14px;
-}
+        .site-header {
+            background: #111;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-@media(max-width:860px){
-    .grid2{
-        grid-template-columns:1fr;
-    }
-}
+        .header-inner {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
 
-.panel{
-    border:1px solid var(--line);
-    background:rgba(255,255,255,.05);
-    border-radius:16px;
-    padding:14px;
-}
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
 
-.mono{
-    font-family:ui-monospace,monospace;
-}
+        .brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
 
-.tool{
-    margin-top:14px;
-    border:1px solid var(--line);
-    background:rgba(255,255,255,.05);
-    border-radius:16px;
-    padding:14px;
-}
+        .brand span {
+            color: var(--jb-orange);
+        }
 
-.input{
-    padding:10px 12px;
-    border-radius:14px;
-    border:1px solid rgba(255,255,255,.14);
-    background:rgba(255,255,255,.06);
-    color:rgba(255,255,255,.9);
-    outline:none;
-    width:130px;
-}
+        .main-nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
 
-.row{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin-top:10px;
-}
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: .95rem;
+        }
 
-.feedback{
-    margin-top:12px;
-    line-height:1.7;
-}
+        .main-nav a:hover {
+            color: var(--jb-orange);
+        }
 
-.ok{
-    color:#4ade80;
-}
+        .breadcrumbs {
+            color: #777;
+            font-size: .9rem;
+            padding: 22px 0;
+        }
 
-.warn{
-    color:#fbbf24;
-}
+        .breadcrumbs a {
+            color: var(--jb-orange);
+            text-decoration: none;
+        }
 
-/* ==================================
-   MINI QUIZ
-================================== */
+        .hero {
+            padding: 35px 0 25px;
+        }
 
-.quiz{
-    margin-top:16px;
-    border:1px solid var(--line);
-    background:rgba(255,255,255,.05);
-    border-radius:16px;
-    padding:18px;
-}
+        .hero-card {
+            background: #171717;
+            color: white;
+            border-radius: 18px;
+            padding: 45px;
+            position: relative;
+            overflow: hidden;
+        }
 
-.opts{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    margin-top:14px;
-}
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 35px solid rgba(255, 107, 26, .18);
+            border-radius: 50%;
+            right: -60px;
+            top: -80px;
+        }
 
-.quiz-option{
-    width:100%;
-    text-align:left;
-    padding:13px 15px;
-    border-radius:12px;
-    border:1px solid var(--line);
-    background:rgba(255,255,255,.06);
-    color:inherit;
-    cursor:pointer;
-    transition:all .2s;
-    font-size:15px;
-}
+        .badge {
+            display: inline-block;
+            background: var(--jb-orange);
+            color: white;
+            border-radius: 30px;
+            padding: 5px 14px;
+            font-size: .82rem;
+            font-weight: bold;
+        }
 
-.quiz-option:hover:not(:disabled){
-    background:rgba(124,58,237,.18);
-    border-color:#8b5cf6;
-}
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.15;
+            margin: 20px 0 12px;
+        }
 
-.quiz-option:disabled{
-    cursor:not-allowed;
-    opacity:.9;
-}
+        .hero p {
+            color: #ddd;
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
 
-.quiz-option.correct{
-    background:rgba(34,197,94,.18);
-    border-color:#4ade80;
-}
+        .hero-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
 
-.quiz-option.incorrect{
-    background:rgba(239,68,68,.18);
-    border-color:#f87171;
-}
+        .hero-links a {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #777;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
 
-.quiz-progress{
-    height:8px;
-    background:rgba(255,255,255,.10);
-    border-radius:20px;
-    overflow:hidden;
-    margin:12px 0;
-}
+        .hero-links a:hover {
+            background: var(--jb-orange);
+            border-color: var(--jb-orange);
+        }
 
-.quiz-progress-bar{
-    height:100%;
-    background:#8b5cf6;
-    transition:width .3s;
-}
+        .topic {
+            padding: 25px 0;
+        }
 
-.quiz-info{
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    flex-wrap:wrap;
-    font-size:14px;
-    color:var(--muted);
-}
+        .topic-card {
+            background: white;
+            border: 1px solid var(--jb-border);
+            border-radius: 14px;
+            padding: 25px;
+            margin: 18px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
 
-.quiz-feedback{
-    padding:12px;
-    margin-top:14px;
-    border-radius:12px;
-    background:rgba(255,255,255,.04);
-    line-height:1.6;
-}
+        h2 {
+            font-size: 1.55rem;
+            margin-top: 0;
+        }
 
-.quiz-result{
-    text-align:center;
-    padding:15px 5px;
-}
+        h3 {
+            margin-top: 22px;
+        }
 
-.quiz-score{
-    font-size:42px;
-    font-weight:800;
-    margin:15px 0;
-}
+        .accent {
+            color: var(--jb-orange);
+        }
 
-.quiz-result h3{
-    margin-bottom:10px;
-}
+        .example {
+            background: #fff5ee;
+            border-left: 5px solid var(--jb-orange);
+            padding: 18px 22px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
 
-.quiz-option:focus-visible{
-    outline:2px solid #a78bfa;
-    outline-offset:3px;
-}
+        .math {
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px;
+            color: #222;
+        }
 
-</style>
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            line-height: 1.2;
+            margin: 0 4px;
+            font-weight: bold;
+        }
 
+        .fraction span:first-child {
+            border-bottom: 2px solid currentColor;
+            padding: 0 7px 3px;
+        }
+
+        .fraction span:last-child {
+            padding-top: 3px;
+        }
+
+        .steps {
+            padding-left: 25px;
+        }
+
+        .steps li {
+            margin: 10px 0;
+        }
+
+        .note {
+            background: #f3f3f3;
+            padding: 15px 18px;
+            border-radius: 9px;
+            margin: 18px 0;
+        }
+
+        .calculator,
+        .quiz {
+            background: #fafafa;
+            border: 1px solid var(--jb-border);
+            border-radius: 14px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 500px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 18px;
+            background: var(--jb-orange);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: .95rem;
+        }
+
+        button:hover {
+            background: #e85a0b;
+        }
+
+        .result {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 9px;
+            background: #fff;
+            border: 1px solid var(--jb-border);
+            font-weight: bold;
+            min-height: 55px;
+        }
+
+        .question {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--jb-border);
+        }
+
+        .question p {
+            font-weight: bold;
+        }
+
+        .option {
+            display: block;
+            padding: 9px 12px;
+            margin: 7px 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            border-color: var(--jb-orange);
+        }
+
+        .option input {
+            margin-right: 8px;
+        }
+
+        .feedback {
+            font-weight: bold;
+            margin-top: 8px;
+            font-size: .92rem;
+        }
+
+        .correct {
+            color: var(--jb-green);
+        }
+
+        .incorrect {
+            color: var(--jb-red);
+        }
+
+        .progress {
+            height: 9px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--jb-orange);
+            transition: width .3s;
+        }
+
+        .video-block {
+            background: #171717;
+            color: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .video-placeholder {
+            background: #292929;
+            border-radius: 10px;
+            padding: 35px 15px;
+            text-align: center;
+            color: #ddd;
+        }
+
+        .video-placeholder a {
+            color: var(--jb-orange);
+        }
+
+        .next-topic {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 25px 0 45px;
+        }
+
+        .next-topic a {
+            text-decoration: none;
+            color: var(--jb-orange);
+            font-weight: bold;
+        }
+
+        .site-footer {
+            background: #111;
+            color: #bbb;
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .site-footer a {
+            color: var(--jb-orange);
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .hero-card {
+                padding: 28px 22px;
+            }
+
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-nav {
+                gap: 12px;
+            }
+
+            .topic-card {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- ==================================
-     ENCABEZADO
-================================== -->
-
-<header class="site-header">
-
-<div class="header-inner container">
-
-<a class="brand" href="index.html">
-
-<img
-    class="brand-logo"
-    src="assets/imagenes/logo.png"
-    alt="Logo JBMATH"
->
-
-<div class="brand-text">
-
-<span class="brand-name">JBMATH</span>
-
-<span class="brand-tagline">
-Plataforma educativa
-</span>
-
-</div>
-
-</a>
-
-<nav class="site-nav">
-
-<a class="nav-link" href="index.html">Inicio</a>
-<a class="nav-link" href="pm1_progresiones.html">PM I</a>
-<a class="nav-link" href="pm2_progresiones.html">PM II</a>
-<a class="nav-link" href="recursos.html">Recursos</a>
-<a class="nav-link" href="sobre_mi_contacto.html">Contacto</a>
-
-</nav>
-
-</div>
-
-</header>
-
-
-<!-- ==================================
-     CONTENIDO PRINCIPAL
-================================== -->
-
-<main class="container">
-
-
-<!-- ==================================
-     MIGAS DE PAN
-================================== -->
-
-<nav class="breadcrumbs">
-
-<a href="index.html">Inicio</a>
-
-<span class="sep">›</span>
-
-<a href="pm1_progresiones.html">Pensamiento Matemático I</a>
-
-<span class="sep">›</span>
-
-<span>Progresión 4</span>
-
-<span class="sep">›</span>
-
-<strong>Simplificación de fracciones</strong>
-
-</nav>
-
-
-<!-- ==================================
-     PRESENTACION
-================================== -->
-
-<section class="hero">
-
-<div class="hero-card">
-
-<p class="badge">
-PM I · Progresión 4
-</p>
-
-<h1 class="title">
-Simplificación de fracciones
-</h1>
-
-<p class="subtitle">
-Aprende a reducir fracciones a su mínima expresión utilizando divisores comunes y el máximo común divisor.
-</p>
-
-<div class="search-wrap">
-
-<a class="btn" href="pm1_progresiones.html">
-← Regresar a PM I
-</a>
-
-<a class="btn" href="pm1_p4_t2.html">
-Siguiente tema →
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section class="topic">
-
-<div class="topic-card">
-
-
-<!-- ==================================
-     1. CONCEPTO
-================================== -->
-
-<h2>1) ¿Qué es simplificar una fracción?</h2>
-
-<p>
-Simplificar una fracción consiste en encontrar otra fracción equivalente que tenga números más pequeños en el numerador y el denominador.
-</p>
-
-<p>
-El objetivo es obtener la fracción en su <strong>mínima expresión</strong>, es decir, aquella en la que el numerador y el denominador ya no tienen divisores comunes distintos de 1.
-</p>
-
-<div class="mini-note">
-
-<strong>Ejemplo:</strong>
-
-<p class="mono">
-8/12 = 4/6 = 2/3
-</p>
-
-La fracción 2/3 es la forma simplificada de 8/12.
-
-</div>
-
-
-<!-- ==================================
-     2. PROCEDIMIENTO
-================================== -->
-
-<h2>2) ¿Cómo simplificar una fracción?</h2>
-
-<p>
-Para simplificar una fracción debemos dividir el numerador y el denominador entre un mismo número distinto de cero.
-</p>
-
-<div class="panel">
-
-<h3>Ejemplo: simplificar 12/18</h3>
-
-<p><strong>Paso 1.</strong> Identificamos un divisor común.</p>
-
-<p class="mono">
-12 ÷ 2 = 6
-</p>
-
-<p class="mono">
-18 ÷ 2 = 9
-</p>
-
-<p><strong>Paso 2.</strong> Obtenemos una fracción equivalente.</p>
-
-<p class="mono">
-12/18 = 6/9
-</p>
-
-<p><strong>Paso 3.</strong> Volvemos a dividir entre 3.</p>
-
-<p class="mono">
-6 ÷ 3 = 2
-</p>
-
-<p class="mono">
-9 ÷ 3 = 3
-</p>
-
-<p><strong>Resultado final:</strong></p>
-
-<p class="mono">
-12/18 = 6/9 = 2/3
-</p>
-
-<p class="ok">
-La fracción 2/3 está en su mínima expresión.
-</p>
-
-</div>
-
-
-<!-- ==================================
-     3. MAXIMO COMUN DIVISOR
-================================== -->
-
-<h2>3) Simplificación utilizando el MCD</h2>
-
-<p>
-Una manera más rápida de simplificar una fracción es utilizar el <strong>máximo común divisor (MCD)</strong>.
-</p>
-
-<p>
-El MCD es el mayor número entero positivo que divide exactamente a dos o más números.
-</p>
-
-<div class="mini-note">
-
-<strong>Ejemplo: encontrar el MCD de 24 y 36.</strong>
-
-<p class="mono">
-Divisores de 24:
-</p>
-
-<p class="mono">
-1, 2, 3, 4, 6, 8, 12, 24
-</p>
-
-<p class="mono">
-Divisores de 36:
-</p>
-
-<p class="mono">
-1, 2, 3, 4, 6, 9, 12, 18, 36
-</p>
-
-<p>
-El mayor divisor común es:
-</p>
-
-<p class="mono">
-MCD(24,36) = 12
-</p>
-
-</div>
-
-<p>
-Ahora simplificamos la fracción:
-</p>
-
-<div class="panel">
-
-<p class="mono">
-24/36
-</p>
-
-<p>
-Dividimos el numerador y el denominador entre 12:
-</p>
-
-<p class="mono">
-24 ÷ 12 = 2
-</p>
-
-<p class="mono">
-36 ÷ 12 = 3
-</p>
-
-<p class="mono">
-24/36 = 2/3
-</p>
-
-</div>
-
-
-<!-- ==================================
-     4. OTROS EJEMPLOS
-================================== -->
-
-<h2>4) Ejemplos resueltos</h2>
-
-<div class="grid2">
-
-<div class="panel">
-
-<h3>Ejemplo 1</h3>
-
-<p class="mono">
-15/25
-</p>
-
-<p>
-MCD(15,25) = 5
-</p>
-
-<p class="mono">
-15 ÷ 5 = 3
-</p>
-
-<p class="mono">
-25 ÷ 5 = 5
-</p>
-
-<p class="mono">
-15/25 = 3/5
-</p>
-
-</div>
-
-<div class="panel">
-
-<h3>Ejemplo 2</h3>
-
-<p class="mono">
-28/42
-</p>
-
-<p>
-MCD(28,42) = 14
-</p>
-
-<p class="mono">
-28 ÷ 14 = 2
-</p>
-
-<p class="mono">
-42 ÷ 14 = 3
-</p>
-
-<p class="mono">
-28/42 = 2/3
-</p>
-
-</div>
-
-<div class="panel">
-
-<h3>Ejemplo 3</h3>
-
-<p class="mono">
-45/60
-</p>
-
-<p>
-MCD(45,60) = 15
-</p>
-
-<p class="mono">
-45 ÷ 15 = 3
-</p>
-
-<p class="mono">
-60 ÷ 15 = 4
-</p>
-
-<p class="mono">
-45/60 = 3/4
-</p>
-
-</div>
-
-<div class="panel">
-
-<h3>Ejemplo 4</h3>
-
-<p class="mono">
-32/48
-</p>
-
-<p>
-MCD(32,48) = 16
-</p>
-
-<p class="mono">
-32 ÷ 16 = 2
-</p>
-
-<p class="mono">
-48 ÷ 16 = 3
-</p>
-
-<p class="mono">
-32/48 = 2/3
-</p>
-
-</div>
-
-</div>
-
-
-<!-- ==================================
-     5. CASOS ESPECIALES
-================================== -->
-
-<h2>5) Casos importantes</h2>
-
-<div class="panel">
-
-<h3>Fracción que ya está simplificada</h3>
-
-<p class="mono">
-3/7
-</p>
-
-<p>
-No existen divisores comunes mayores que 1 entre 3 y 7. Por lo tanto, ya está en su mínima expresión.
-</p>
-
-</div>
-
-<div class="panel">
-
-<h3>Fracciones con numerador y denominador iguales</h3>
-
-<p class="mono">
-8/8 = 1
-</p>
-
-<p>
-Cuando el numerador y el denominador son iguales, la fracción representa una unidad.
-</p>
-
-</div>
-
-<div class="panel">
-
-<h3>Fracciones con numerador cero</h3>
-
-<p class="mono">
-0/5 = 0
-</p>
-
-<p>
-Una fracción con numerador cero y denominador distinto de cero tiene valor igual a cero.
-</p>
-
-</div>
-
-
-<!-- ==================================
-     6. HERRAMIENTA INTERACTIVA
-================================== -->
-
-<h2>6) Herramienta interactiva</h2>
-
-<p>
-Escribe una fracción y descubre cómo simplificarla utilizando el máximo común divisor.
-</p>
-
-<div class="tool">
-
-<div class="row">
-
-<input
-    type="number"
-    id="numerador"
-    class="input"
-    placeholder="Numerador"
-    step="1"
->
-
-<input
-    type="number"
-    id="denominador"
-    class="input"
-    placeholder="Denominador"
-    step="1"
->
-
-<button
-    type="button"
-    class="btn"
-    onclick="simplificar()"
->
-Simplificar
-</button>
-
-</div>
-
-<div
-    id="resultadoSimplificacion"
-    class="feedback"
-    aria-live="polite"
-></div>
-
-</div>
-
-
-<!-- ==================================
-     7. MINI QUIZ
-================================== -->
-
-<h2 style="margin-top:22px;">
-7) Mini-quiz
-</h2>
-
-<p>
-Responde las siguientes 10 preguntas para comprobar lo que aprendiste sobre simplificación de fracciones.
-</p>
-
-<div
-    class="quiz"
-    id="quizBox"
-    aria-live="polite"
->
-
-<p>Cargando cuestionario...</p>
-
-</div>
-
-
-<!-- ==================================
-     8. VIDEO
-================================== -->
-
-<section class="video-block">
-
-<h2>8) Video del subtema</h2>
-
-<div class="video-grid">
-
-<div class="video-frame">
-
-<iframe
-    src="https://www.youtube.com/embed/VIDEO_ID"
-    title="Simplificación de fracciones"
-    frameborder="0"
-    loading="lazy"
-    allowfullscreen
->
-</iframe>
-
-</div>
-
-<div class="video-meta">
-
-<p class="video-mini">
-
-<strong>Objetivo:</strong>
-
-Comprender el procedimiento para simplificar fracciones y obtener su mínima expresión.
-
-</p>
-
-<ul class="video-points">
-
-<li>Concepto de simplificación.</li>
-<li>Divisores comunes.</li>
-<li>Máximo común divisor.</li>
-<li>Fracciones en su mínima expresión.</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ==================================
-     NAVEGACION
-================================== -->
-
-<div class="search-wrap">
-
-<a class="btn" href="pm1_progresiones.html">
-Regresar a PM I
-</a>
-
-<a class="btn" href="pm1_p4_t2.html">
-Ir al siguiente tema →
-</a>
-
-</div>
-
-
-</div>
-
-</section>
-
-</main>
-
-
-<!-- ==================================
-     PIE DE PAGINA
-================================== -->
-
-<footer class="site-footer">
-
-<div class="container footer-inner">
-
-<div class="footer-copy">
-
-<p>© 2025 Profe JB — JBMATH</p>
-
-<p class="muted">
-Hecho con café y números.
-</p>
-
-</div>
-
-<a
-    class="yt-link"
-    href="https://www.youtube.com/@JBMATH"
-    target="_blank"
-    rel="noopener noreferrer"
->
-
-<svg class="yt-icon" viewBox="0 0 24 24">
-
-<path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.7 12 4.7 12 4.7s-5.7 0-7.5.4A3 3 0 0 0 2.4 7.2 31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.4 7.5.4 7.5.4s5.7 0 7.5-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8z"/>
-
-<path d="M10 15.5v-7l6 3.5-6 3.5z" fill="currentColor"/>
-
-</svg>
-
-</a>
-
-</div>
-
-</footer>
-
-
-<!-- ==================================
-     JAVASCRIPT
-================================== -->
-
-<script>
-
-
-// ======================================
-// 1. CALCULAR MAXIMO COMUN DIVISOR
-// ======================================
-
-function calcularMCD(a,b){
-
-    a = Math.abs(a);
-    b = Math.abs(b);
-
-    while(b !== 0){
-
-        let temporal = b;
-
-        b = a % b;
-
-        a = temporal;
-
-    }
-
-    return a;
-
-}
-
-
-// ======================================
-// 2. SIMPLIFICAR FRACCIONES
-// ======================================
-
-function simplificar(){
-
-    const nTexto =
-        document.getElementById("numerador").value.trim();
-
-    const dTexto =
-        document.getElementById("denominador").value.trim();
-
-    const resultado =
-        document.getElementById("resultadoSimplificacion");
-
-
-    if(nTexto === "" || dTexto === ""){
-
-        resultado.className = "feedback warn";
-
-        resultado.textContent =
-            "Escribe el numerador y el denominador.";
-
-        return;
-
-    }
-
-
-    let n = Number(nTexto);
-
-    let d = Number(dTexto);
-
-
-    if(!Number.isSafeInteger(n) || !Number.isSafeInteger(d)){
-
-        resultado.className = "feedback warn";
-
-        resultado.textContent =
-            "Introduce números enteros válidos.";
-
-        return;
-
-    }
-
-
-    if(d === 0){
-
-        resultado.className = "feedback warn";
-
-        resultado.textContent =
-            "El denominador no puede ser cero.";
-
-        return;
-
-    }
-
-
-    if(n === 0){
-
-        resultado.className = "feedback ok";
-
-        resultado.innerHTML = `
-            <strong>Resultado: 0</strong>
-            <br><br>
-            Cualquier fracción con numerador cero y denominador distinto de cero representa cero.
-        `;
-
-        return;
-
-    }
-
-
-    let mcd = calcularMCD(n,d);
-
-    let nOriginal = n;
-
-    let dOriginal = d;
-
-
-    n = n / mcd;
-
-    d = d / mcd;
-
-
-    // Mantener el denominador positivo
-
-    if(d < 0){
-
-        n = -n;
-
-        d = -d;
-
-    }
-
-
-    resultado.className = "feedback ok";
-
-    resultado.innerHTML = `
-
-        <strong>Procedimiento de simplificación:</strong>
-
-        <br><br>
-
-        Fracción original:
-
-        <strong>${nOriginal}/${dOriginal}</strong>
-
-        <br><br>
-
-        Máximo común divisor:
-
-        <strong>MCD = ${mcd}</strong>
-
-        <br><br>
-
-        Dividimos el numerador:
-
-        <strong>${nOriginal} ÷ ${mcd} = ${nOriginal/mcd}</strong>
-
-        <br><br>
-
-        Dividimos el denominador:
-
-        <strong>${dOriginal} ÷ ${mcd} = ${dOriginal/mcd}</strong>
-
-        <br><br>
-
-        <strong>Fracción simplificada:</strong>
-
-        <span class="mono">
-            ${n}/${d}
-        </span>
-
-    `;
-
-}
-
-
-// ======================================
-// 3. PREGUNTAS DEL MINI QUIZ
-// ======================================
-
-const preguntas = [
-
-    {
-        pregunta: "1. ¿Qué significa simplificar una fracción?",
-
-        opciones: [
-            "Multiplicar el numerador por el denominador.",
-            "Encontrar una fracción equivalente con números más pequeños.",
-            "Sumar el numerador y el denominador.",
-            "Cambiar el signo de la fracción."
-        ],
-
-        correcta: 1,
-
-        explicacion: "Simplificar consiste en dividir el numerador y el denominador entre un mismo divisor común para obtener una fracción equivalente más sencilla."
-    },
-
-    {
-        pregunta: "2. ¿Cuál es la fracción simplificada de 8/12?",
-
-        opciones: [
-            "4/5",
-            "3/4",
-            "2/3",
-            "1/3"
-        ],
-
-        correcta: 2,
-
-        explicacion: "El MCD de 8 y 12 es 4. Dividimos ambos términos entre 4: 8/12 = 2/3."
-    },
-
-    {
-        pregunta: "3. ¿Qué significa MCD?",
-
-        opciones: [
-            "Mínimo común denominador.",
-            "Máximo común divisor.",
-            "Mayor cantidad decimal.",
-            "Multiplicación común directa."
-        ],
-
-        correcta: 1,
-
-        explicacion: "MCD significa máximo común divisor. Es el mayor número entero positivo que divide exactamente a dos números."
-    },
-
-    {
-        pregunta: "4. Simplifica la fracción 15/25.",
-
-        opciones: [
-            "3/5",
-            "5/10",
-            "2/5",
-            "4/5"
-        ],
-
-        correcta: 0,
-
-        explicacion: "El MCD de 15 y 25 es 5. Entonces: 15 ÷ 5 = 3 y 25 ÷ 5 = 5."
-    },
-
-    {
-        pregunta: "5. ¿Cuál es el MCD de 18 y 24?",
-
-        opciones: [
-            "3",
-            "4",
-            "6",
-            "8"
-        ],
-
-        correcta: 2,
-
-        explicacion: "Los divisores comunes de 18 y 24 incluyen 1, 2, 3 y 6. El mayor es 6."
-    },
-
-    {
-        pregunta: "6. ¿Cuál es la forma simplificada de 28/42?",
-
-        opciones: [
-            "4/6",
-            "2/3",
-            "3/4",
-            "7/12"
-        ],
-
-        correcta: 1,
-
-        explicacion: "El MCD de 28 y 42 es 14. Dividiendo ambos términos entre 14 obtenemos 2/3."
-    },
-
-    {
-        pregunta: "7. ¿Cuál de estas fracciones ya está en su mínima expresión?",
-
-        opciones: [
-            "6/8",
-            "10/15",
-            "3/7",
-            "12/18"
-        ],
-
-        correcta: 2,
-
-        explicacion: "3 y 7 no tienen divisores comunes mayores que 1. Por eso, 3/7 ya está simplificada."
-    },
-
-    {
-        pregunta: "8. Simplifica la fracción 45/60.",
-
-        opciones: [
-            "3/4",
-            "4/5",
-            "5/6",
-            "2/3"
-        ],
-
-        correcta: 0,
-
-        explicacion: "El MCD de 45 y 60 es 15. Dividimos ambos términos entre 15: 45/60 = 3/4."
-    },
-
-    {
-        pregunta: "9. ¿Cuál es el resultado de simplificar 32/48?",
-
-        opciones: [
-            "4/5",
-            "3/4",
-            "2/3",
-            "1/2"
-        ],
-
-        correcta: 2,
-
-        explicacion: "El MCD de 32 y 48 es 16. Entonces: 32 ÷ 16 = 2 y 48 ÷ 16 = 3."
-    },
-
-    {
-        pregunta: "10. ¿Qué sucede cuando el numerador y el denominador son iguales y distintos de cero?",
-
-        opciones: [
-            "La fracción vale cero.",
-            "La fracción vale uno.",
-            "La fracción no existe.",
-            "La fracción siempre es negativa."
-        ],
-
-        correcta: 1,
-
-        explicacion: "Todo número distinto de cero dividido entre sí mismo es igual a 1. Por ejemplo: 8/8 = 1."
-    }
-
-];
-
-
-// ======================================
-// 4. VARIABLES DEL QUIZ
-// ======================================
-
-let preguntaActual = 0;
-
-let aciertos = 0;
-
-let respondida = false;
-
-
-// ======================================
-// 5. MOSTRAR PREGUNTA
-// ======================================
-
-function mostrarPregunta(){
-
-    const box = document.getElementById("quizBox");
-
-    const p = preguntas[preguntaActual];
-
-    respondida = false;
-
-
-    const progreso =
-        (preguntaActual / preguntas.length) * 100;
-
-
-    box.innerHTML = `
-
-        <div class="quiz-info">
-
-            <strong>
-                Pregunta ${preguntaActual + 1} de ${preguntas.length}
-            </strong>
-
-            <span>
-                Aciertos: ${aciertos}
-            </span>
-
+    <!-- ENCABEZADO -->
+    <header class="site-header">
+        <div class="header-inner container">
+            <a class="brand" href="../index.html">
+                <img src="../assets/imagenes/logo.png" alt="Logo JBMATH">
+                <div>JBMATH <span>Plataforma educativa</span></div>
+            </a>
+
+            <nav class="main-nav">
+                <a href="../index.html">Inicio</a>
+                <a href="../pm1.html">PM I</a>
+                <a href="../pm2.html">PM II</a>
+                <a href="../recursos.html">Recursos</a>
+                <a href="../contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- MIGAS DE PAN -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Inicio</a> ›
+            <a href="../pm1.html">Pensamiento Matemático I</a> ›
+            <a href="index.html">Progresión 4</a> ›
+            <strong>Simplificación de fracciones</strong>
         </div>
 
-        <div class="quiz-progress">
-
-            <div
-                class="quiz-progress-bar"
-                style="width:${progreso}%"
-            ></div>
-
-        </div>
-
-        <h3>${p.pregunta}</h3>
-
-        <div class="opts">
-
-            ${p.opciones.map((opcion,i) => `
-
-                <button
-                    type="button"
-                    class="quiz-option"
-                    onclick="responder(${i})"
-                >
-
-                    ${String.fromCharCode(65+i)}. ${opcion}
-
-                </button>
-
-            `).join("")}
-
-        </div>
-
-        <div
-            id="quizFeedback"
-            class="quiz-feedback"
-            aria-live="polite"
-        ></div>
-
-        <div id="quizNext"></div>
-
-    `;
-
-}
-
-
-// ======================================
-// 6. VALIDAR RESPUESTA
-// ======================================
-
-function responder(opcionElegida){
-
-    if(respondida) return;
-
-    respondida = true;
-
-
-    const p = preguntas[preguntaActual];
-
-    const botones =
-        document.querySelectorAll(".quiz-option");
-
-    const feedback =
-        document.getElementById("quizFeedback");
-
-
-    botones.forEach((boton,indice)=>{
-
-        boton.disabled = true;
-
-        if(indice === p.correcta){
-
-            boton.classList.add("correct");
-
-        }
-
-        if(
-            indice === opcionElegida &&
-            opcionElegida !== p.correcta
-        ){
-
-            boton.classList.add("incorrect");
-
-        }
-
-    });
-
-
-    if(opcionElegida === p.correcta){
-
-        aciertos++;
-
-        feedback.innerHTML = `
-
-            <p class="ok">
-                <strong>¡Correcto! Excelente trabajo.</strong>
-            </p>
-
-            <p>${p.explicacion}</p>
-
-        `;
-
-    }else{
-
-        feedback.innerHTML = `
-
-            <p class="warn">
-                <strong>Respuesta incorrecta.</strong>
-            </p>
-
-            <p>${p.explicacion}</p>
-
-        `;
-
-    }
-
-
-    const siguiente =
-        document.getElementById("quizNext");
-
-
-    siguiente.innerHTML = `
-
-        <button
-            type="button"
-            class="btn"
-            onclick="siguientePregunta()"
-        >
-
-            ${
-                preguntaActual === preguntas.length - 1
-                ? "Ver calificación final"
-                : "Siguiente pregunta →"
-            }
-
-        </button>
-
-    `;
-
-}
-
-
-// ======================================
-// 7. SIGUIENTE PREGUNTA
-// ======================================
-
-function siguientePregunta(){
-
-    preguntaActual++;
-
-    if(preguntaActual < preguntas.length){
-
-        mostrarPregunta();
-
-    }else{
-
-        mostrarResultado();
-
-    }
-
-}
-
-
-// ======================================
-// 8. RESULTADO FINAL
-// ======================================
-
-function mostrarResultado(){
-
-    const box = document.getElementById("quizBox");
-
-
-    const porcentaje = Math.round(
-        (aciertos / preguntas.length) * 100
-    );
-
-
-    let mensaje = "";
-
-
-    if(porcentaje === 100){
-
-        mensaje =
-            "¡Excelente! Dominas la simplificación de fracciones.";
-
-    }else if(porcentaje >= 80){
-
-        mensaje =
-            "¡Muy bien! Tienes un buen dominio del tema.";
-
-    }else if(porcentaje >= 60){
-
-        mensaje =
-            "Buen esfuerzo. Te recomendamos reforzar algunos conceptos.";
-
-    }else{
-
-        mensaje =
-            "Es momento de repasar el tema y volver a intentarlo.";
-
-    }
-
-
-    box.innerHTML = `
-
-        <div class="quiz-result">
-
-            <h3>¡Evaluación terminada!</h3>
-
-            <p>Tu calificación es:</p>
-
-            <div class="quiz-score">
-                ${porcentaje}/100
+        <!-- PORTADA -->
+        <section class="hero">
+            <div class="hero-card">
+                <span class="badge">PM I · Progresión 4</span>
+
+                <h1>Simplificación de fracciones</h1>
+
+                <p>
+                    Aprende a reducir fracciones a su mínima expresión
+                    utilizando divisores comunes y el máximo común divisor.
+                </p>
+
+                <div class="hero-links">
+                    <a href="index.html">← Regresar a Progresión 4</a>
+                    <a href="pm1_p4_t4.html">Siguiente tema →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENIDO -->
+        <section class="topic">
+
+            <div class="topic-card">
+                <h2>1. ¿Qué es simplificar una fracción?</h2>
+
+                <p>
+                    Simplificar una fracción consiste en encontrar otra
+                    fracción equivalente que tenga números más pequeños
+                    en el numerador y en el denominador.
+                </p>
+
+                <p>
+                    El objetivo es obtener la fracción en su
+                    <strong>mínima expresión</strong>, es decir, aquella
+                    en la que el numerador y el denominador ya no tienen
+                    divisores comunes distintos de 1.
+                </p>
+
+                <div class="example">
+                    <strong>Ejemplo:</strong>
+                    <div class="math">
+                        8/12 = 4/6 = 2/3
+                    </div>
+                    La fracción 2/3 es la forma simplificada de 8/12.
+                </div>
             </div>
 
-            <p>
-                Respuestas correctas:
+            <div class="topic-card">
+                <h2>2. ¿Cómo simplificar una fracción?</h2>
 
-                <strong>
-                    ${aciertos} de ${preguntas.length}
-                </strong>
+                <p>
+                    Para simplificar una fracción debemos dividir el
+                    numerador y el denominador entre un mismo número
+                    distinto de cero.
+                </p>
 
-            </p>
+                <h3>Ejemplo: simplificar 12/18</h3>
 
-            <p class="feedback">
-                ${mensaje}
-            </p>
+                <ol class="steps">
+                    <li>
+                        <strong>Paso 1.</strong>
+                        Identificamos un divisor común. En este caso,
+                        12 y 18 se pueden dividir entre 2.
+                    </li>
+                    <li>
+                        <strong>Paso 2.</strong>
+                        Dividimos el numerador y el denominador entre 2:
+                        <div class="math">12/18 = 6/9</div>
+                    </li>
+                    <li>
+                        <strong>Paso 3.</strong>
+                        Buscamos otro divisor común. Tanto 6 como 9
+                        se pueden dividir entre 3:
+                        <div class="math">6/9 = 2/3</div>
+                    </li>
+                    <li>
+                        <strong>Paso 4.</strong>
+                        Verificamos que 2 y 3 no tienen divisores
+                        comunes distintos de 1.
+                    </li>
+                </ol>
 
-            <button
-                type="button"
-                class="btn"
-                onclick="reiniciarQuiz()"
-            >
+                <div class="example">
+                    <strong>Resultado final:</strong>
+                    <div class="math">12/18 = 2/3</div>
+                </div>
+            </div>
 
-                Volver a intentar
+            <div class="topic-card">
+                <h2>3. Máximo común divisor (MCD)</h2>
 
-            </button>
+                <p>
+                    El máximo común divisor es el número más grande
+                    que divide exactamente a dos o más números.
+                </p>
 
+                <p>
+                    Podemos utilizar el MCD para simplificar una fracción
+                    en un solo paso.
+                </p>
+
+                <h3>Ejemplo: simplificar 24/36</h3>
+
+                <p>
+                    Primero encontramos el máximo común divisor de 24 y 36:
+                </p>
+
+                <div class="math">MCD(24, 36) = 12</div>
+
+                <p>Después dividimos ambos términos entre 12:</p>
+
+                <div class="math">
+                    24/36 = (24 ÷ 12)/(36 ÷ 12) = 2/3
+                </div>
+
+                <div class="note">
+                    <strong>Recuerda:</strong> dividir el numerador y
+                    el denominador entre el mismo número no cambia
+                    el valor de la fracción.
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <h2>4. Ejemplos resueltos</h2>
+
+                <h3>Ejemplo 1. Simplificar 15/25</h3>
+                <p>El MCD de 15 y 25 es 5.</p>
+                <div class="math">15/25 = 3/5</div>
+
+                <h3>Ejemplo 2. Simplificar 18/30</h3>
+                <p>El MCD de 18 y 30 es 6.</p>
+                <div class="math">18/30 = 3/5</div>
+
+                <h3>Ejemplo 3. Simplificar 21/49</h3>
+                <p>El MCD de 21 y 49 es 7.</p>
+                <div class="math">21/49 = 3/7</div>
+
+                <h3>Ejemplo 4. Simplificar 32/40</h3>
+                <p>El MCD de 32 y 40 es 8.</p>
+                <div class="math">32/40 = 4/5</div>
+            </div>
+
+            <div class="topic-card">
+                <h2>5. Casos especiales</h2>
+
+                <h3>Fracción irreducible</h3>
+                <p>
+                    Una fracción es irreducible cuando ya no se puede
+                    simplificar más.
+                </p>
+                <div class="math">3/7</div>
+
+                <h3>Numerador y denominador iguales</h3>
+                <p>
+                    Cuando el numerador y el denominador son iguales,
+                    y ambos son distintos de cero, la fracción equivale a 1.
+                </p>
+                <div class="math">5/5 = 1</div>
+
+                <h3>Fracción con numerador cero</h3>
+                <p>
+                    Si el numerador es cero y el denominador es distinto
+                    de cero, el resultado es cero.
+                </p>
+                <div class="math">0/8 = 0</div>
+
+                <div class="note">
+                    El denominador de una fracción nunca puede ser cero.
+                </div>
+            </div>
+
+            <!-- CALCULADORA -->
+            <div class="topic-card">
+                <h2>6. Herramienta interactiva: simplificador de fracciones</h2>
+
+                <p>
+                    Introduce el numerador y el denominador.
+                    La herramienta calculará la fracción simplificada.
+                </p>
+
+                <div class="calculator">
+                    <div class="calculator-grid">
+                        <div>
+                            <label for="numerador">Numerador</label>
+                            <input type="number" id="numerador" value="12">
+                        </div>
+
+                        <div>
+                            <label for="denominador">Denominador</label>
+                            <input type="number" id="denominador" value="18">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="simplificar()">
+                        Simplificar fracción
+                    </button>
+
+                    <div class="result" id="resultado">
+                        Resultado: 12/18 = 2/3
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIDEO -->
+            <div class="video-block">
+                <h2>7. Refuerza lo aprendido</h2>
+                <p>
+                    Consulta el siguiente video para repasar el procedimiento
+                    de simplificación de fracciones.
+                </p>
+
+                <div class="video-placeholder">
+                    <p>Video educativo JBMATH</p>
+                    <p>
+                        Sustituye VIDEO_ID por el identificador real
+                        de tu video de YouTube.
+                    </p>
+                    <a href="https://www.youtube.com/@JBMATH"
+                       target="_blank" rel="noopener">
+                        Visitar canal de YouTube JBMATH
+                    </a>
+                </div>
+            </div>
+
+            <!-- EVALUACIÓN -->
+            <div class="topic-card">
+                <h2>8. Mini-quiz: comprueba lo que aprendiste</h2>
+
+                <p>
+                    Responde las siguientes 10 preguntas.
+                    Selecciona una opción en cada ejercicio y revisa
+                    tu resultado.
+                </p>
+
+                <div class="quiz">
+                    <div>
+                        <strong>Progreso de respuestas</strong>
+                        <div class="progress">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <p id="progressText">0 de 10 preguntas respondidas</p>
+                    </div>
+
+                    <form id="quizForm">
+
+                        <div class="question" data-answer="b">
+                            <p>1. ¿Qué significa simplificar una fracción?</p>
+                            <label class="option"><input type="radio" name="q1" value="a"> A) Multiplicar sus términos.</label>
+                            <label class="option"><input type="radio" name="q1" value="b"> B) Obtener una fracción equivalente con términos menores.</label>
+                            <label class="option"><input type="radio" name="q1" value="c"> C) Sumar numerador y denominador.</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="a">
+                            <p>2. ¿Cuál es la forma simplificada de 8/12?</p>
+                            <label class="option"><input type="radio" name="q2" value="a"> A) 2/3</label>
+                            <label class="option"><input type="radio" name="q2" value="b"> B) 3/4</label>
+                            <label class="option"><input type="radio" name="q2" value="c"> C) 4/5</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="c">
+                            <p>3. ¿Cuál es el MCD de 12 y 18?</p>
+                            <label class="option"><input type="radio" name="q3" value="a"> A) 2</label>
+                            <label class="option"><input type="radio" name="q3" value="b"> B) 3</label>
+                            <label class="option"><input type="radio" name="q3" value="c"> C) 6</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="b">
+                            <p>4. ¿Cuál es la forma simplificada de 15/25?</p>
+                            <label class="option"><input type="radio" name="q4" value="a"> A) 5/10</label>
+                            <label class="option"><input type="radio" name="q4" value="b"> B) 3/5</label>
+                            <label class="option"><input type="radio" name="q4" value="c"> C) 2/5</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="a">
+                            <p>5. ¿Qué número se utiliza para simplificar 18/30 directamente?</p>
+                            <label class="option"><input type="radio" name="q5" value="a"> A) 6</label>
+                            <label class="option"><input type="radio" name="q5" value="b"> B) 4</label>
+                            <label class="option"><input type="radio" name="q5" value="c"> C) 5</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="c">
+                            <p>6. ¿Cuál es la forma simplificada de 21/49?</p>
+                            <label class="option"><input type="radio" name="q6" value="a"> A) 7/14</label>
+                            <label class="option"><input type="radio" name="q6" value="b"> B) 2/7</label>
+                            <label class="option"><input type="radio" name="q6" value="c"> C) 3/7</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="b">
+                            <p>7. ¿Cuándo una fracción es irreducible?</p>
+                            <label class="option"><input type="radio" name="q7" value="a"> A) Cuando tiene números grandes.</label>
+                            <label class="option"><input type="radio" name="q7" value="b"> B) Cuando no se puede simplificar más.</label>
+                            <label class="option"><input type="radio" name="q7" value="c"> C) Cuando el denominador es cero.</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="a">
+                            <p>8. ¿Cuál es el resultado de 5/5?</p>
+                            <label class="option"><input type="radio" name="q8" value="a"> A) 1</label>
+                            <label class="option"><input type="radio" name="q8" value="b"> B) 5</label>
+                            <label class="option"><input type="radio" name="q8" value="c"> C) 0</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="c">
+                            <p>9. ¿Cuál es la forma simplificada de 32/40?</p>
+                            <label class="option"><input type="radio" name="q9" value="a"> A) 8/10</label>
+                            <label class="option"><input type="radio" name="q9" value="b"> B) 2/5</label>
+                            <label class="option"><input type="radio" name="q9" value="c"> C) 4/5</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <div class="question" data-answer="b">
+                            <p>10. ¿Qué condición debe cumplir el denominador?</p>
+                            <label class="option"><input type="radio" name="q10" value="a"> A) Debe ser igual a cero.</label>
+                            <label class="option"><input type="radio" name="q10" value="b"> B) Debe ser diferente de cero.</label>
+                            <label class="option"><input type="radio" name="q10" value="c"> C) Debe ser siempre mayor que 10.</label>
+                            <div class="feedback"></div>
+                        </div>
+
+                        <button type="button" onclick="calificarQuiz()">
+                            Calificar evaluación
+                        </button>
+
+                        <button type="button" onclick="reiniciarQuiz()"
+                                style="background:#333;">
+                            Reiniciar evaluación
+                        </button>
+                    </form>
+
+                    <div class="result" id="resultadoQuiz" aria-live="polite">
+                        Tu calificación aparecerá aquí.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- NAVEGACIÓN -->
+        <div class="next-topic">
+            <a href="pm1_p4_t2.html">← Tema anterior</a>
+            <a href="pm1_p4_t4.html">Siguiente tema →</a>
         </div>
 
-    `;
+    </main>
 
-}
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>JBMATH</strong> | Aprende matemáticas paso a paso.</p>
+            <p>© 2026 JBMATH. Todos los derechos reservados.</p>
+            <a href="https://www.youtube.com/@JBMATH"
+               target="_blank" rel="noopener">Canal de YouTube</a>
+        </div>
+    </footer>
 
+    <script>
+        // FUNCIÓN PARA CALCULAR EL MÁXIMO COMÚN DIVISOR
+        function mcd(a, b) {
+            a = Math.abs(a);
+            b = Math.abs(b);
 
-// ======================================
-// 9. REINICIAR QUIZ
-// ======================================
+            while (b !== 0) {
+                let residuo = a % b;
+                a = b;
+                b = residuo;
+            }
 
-function reiniciarQuiz(){
+            return a;
+        }
 
-    preguntaActual = 0;
+        // SIMPLIFICADOR DE FRACCIONES
+        function simplificar() {
+            const numerador = Number(
+                document.getElementById("numerador").value
+            );
 
-    aciertos = 0;
+            const denominador = Number(
+                document.getElementById("denominador").value
+            );
 
-    respondida = false;
+            const resultado = document.getElementById("resultado");
 
-    mostrarPregunta();
+            if (
+                document.getElementById("numerador").value === "" ||
+                document.getElementById("denominador").value === ""
+            ) {
+                resultado.textContent = "Ingresa ambos valores.";
+                return;
+            }
 
-}
+            if (!Number.isInteger(numerador) ||
+                !Number.isInteger(denominador)) {
+                resultado.textContent = "Ingresa números enteros.";
+                return;
+            }
 
+            if (denominador === 0) {
+                resultado.textContent =
+                    "Error: el denominador no puede ser cero.";
+                return;
+            }
 
-// ======================================
-// 10. INICIAR CUESTIONARIO
-// ======================================
+            if (numerador === 0) {
+                resultado.textContent =
+                    "Resultado: 0/" + denominador + " = 0";
+                return;
+            }
 
-mostrarPregunta();
+            const divisor = mcd(numerador, denominador);
 
+            let n = numerador / divisor;
+            let d = denominador / divisor;
 
-</script>
+            // Mantener el signo en el numerador
+            if (d < 0) {
+                n *= -1;
+                d *= -1;
+            }
+
+            resultado.innerHTML =
+                "MCD: " + divisor +
+                "<br>Resultado: " +
+                numerador + "/" + denominador +
+                " = <strong>" + n + "/" + d + "</strong>";
+        }
+
+        // ACTUALIZAR PROGRESO DEL CUESTIONARIO
+        function actualizarProgreso() {
+            const preguntas = document.querySelectorAll(".question");
+            let respondidas = 0;
+
+            preguntas.forEach((pregunta, index) => {
+                const seleccion = document.querySelector(
+                    'input[name="q' + (index + 1) + '"]:checked'
+                );
+
+                if (seleccion) respondidas++;
+            });
+
+            document.getElementById("progressBar").style.width =
+                (respondidas / preguntas.length * 100) + "%";
+
+            document.getElementById("progressText").textContent =
+                respondidas + " de " + preguntas.length +
+                " preguntas respondidas";
+        }
+
+        document.querySelectorAll(
+            '#quizForm input[type="radio"]'
+        ).forEach(input => {
+            input.addEventListener("change", actualizarProgreso);
+        });
+
+        // CALIFICAR CUESTIONARIO
+        function calificarQuiz() {
+            const preguntas = document.querySelectorAll(".question");
+            let correctas = 0;
+            let respondidas = 0;
+
+            preguntas.forEach((pregunta, index) => {
+                const respuesta = pregunta.dataset.answer;
+                const seleccion = document.querySelector(
+                    'input[name="q' + (index + 1) + '"]:checked'
+                );
+
+                const feedback = pregunta.querySelector(".feedback");
+
+                if (!seleccion) {
+                    feedback.textContent = "No has respondido esta pregunta.";
+                    feedback.className = "feedback incorrect";
+                    return;
+                }
+
+                respondidas++;
+
+                if (seleccion.value === respuesta) {
+                    correctas++;
+                    feedback.textContent = "¡Correcto! Muy bien.";
+                    feedback.className = "feedback correct";
+                } else {
+                    feedback.textContent = "Respuesta incorrecta. Revisa el tema.";
+                    feedback.className = "feedback incorrect";
+                }
+            });
+
+            if (respondidas < preguntas.length) {
+                document.getElementById("resultadoQuiz").textContent =
+                    "Has respondido " + respondidas +
+                    " de 10 preguntas. Completa las preguntas restantes.";
+                return;
+            }
+
+            const calificacion = correctas * 10;
+
+            document.getElementById("resultadoQuiz").innerHTML =
+                "<strong>Resultado final: " + correctas + " de 10 correctas.</strong>" +
+                "<br>Calificación: " + calificacion + "/100" +
+                "<br>" +
+                (calificacion >= 70
+                    ? "¡Excelente trabajo! Sigue practicando."
+                    : "Te recomendamos repasar los ejemplos y volver a intentarlo.");
+        }
+
+        // REINICIAR CUESTIONARIO
+        function reiniciarQuiz() {
+            document.getElementById("quizForm").reset();
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.className = "feedback";
+            });
+
+            document.getElementById("resultadoQuiz").textContent =
+                "Tu calificación aparecerá aquí.";
+
+            actualizarProgreso();
+        }
+    </script>
 
 </body>
 </html>
