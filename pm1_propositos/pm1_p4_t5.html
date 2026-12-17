@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operaciones con fracciones | JBMATH</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+html,body{background:#fff!important;background-image:none!important;color:#252525!important;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}.container{width:min(1320px,92%)!important;max-width:1320px!important;margin:0 auto!important}
+.site-header{background:#111!important;background-image:none!important;color:#fff!important;padding:20px 0!important;border:0!important;position:relative;z-index:5}
+.site-header .container{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap;gap:20px}
+.site-header .logo{color:#fff!important;margin:0!important;font-size:34px!important;font-weight:800!important}
+.site-header .logo a{color:#fff!important;text-decoration:none!important}
+.site-header .nav{display:flex!important;align-items:center;flex-wrap:wrap;gap:20px!important}
+.site-header .nav a{color:#fff!important;text-decoration:none!important;font-size:16px}
+.site-header .nav a:hover{color:#ff641f!important}
+main.content{background:#fff!important;color:#252525!important;padding:25px 0 60px!important}
+.content h1,.content h2,.content h3,.content p,.content li,.content strong{color:inherit}
+.content h2{font-size:27px;line-height:1.3;margin:42px 0 16px;color:#171717!important}
+.content h3{font-size:20px;margin-top:25px;color:#222!important}
+.content p,.content li{font-size:16px;line-height:1.8}.content a{color:#ed5b19}
+.breadcrumbs{color:#777!important;margin:20px 0 38px;font-size:15px!important}.breadcrumbs a{color:#ed5b19!important;text-decoration:none}
+.topic-hero{background:#171717!important;color:#fff!important;border-radius:22px;padding:58px 60px;margin:25px 0 45px;position:relative;overflow:hidden;box-shadow:0 15px 40px #0002}
+.topic-hero:after{content:"";position:absolute;width:230px;height:230px;border:45px solid #ff641f2e;border-radius:50%;right:-25px;top:-75px;pointer-events:none}
+.topic-hero>*{position:relative;z-index:1}.topic-hero .badge{display:inline-block;background:#ff641f!important;color:#fff!important;padding:12px 22px;border-radius:30px;font-weight:bold;font-size:16px;margin-bottom:25px}
+.topic-hero h1{color:#fff!important;font-size:clamp(32px,5vw,58px);line-height:1.15;margin:15px 0;max-width:1050px}
+.topic-hero p{color:#eee!important;font-size:19px;max-width:950px;line-height:1.7}
+.hero-links{display:flex;flex-wrap:wrap;gap:15px;margin-top:28px}.hero-links a{display:inline-block;color:#fff!important;text-decoration:none!important;border:1px solid #777;border-radius:10px;padding:13px 20px}
+.hero-links a:hover{background:#ff641f!important;border-color:#ff641f}.topic{background:#fff!important;color:#252525!important;border:0!important;box-shadow:none!important;padding:0!important}
+.example{background:#f5f5f5!important;background-image:none!important;color:#252525!important;border:1px solid #e4e4e4!important;border-left:5px solid #ff641f!important;border-radius:12px;padding:22px 25px;margin:20px 0 28px}
+.example p,.example li,.example strong,.example h3{color:#252525!important}
+.formula{background:#fff3ec!important;color:#242424!important;border:1px solid #ffd2bd;border-radius:12px;padding:20px;text-align:center;font-size:21px;font-weight:bold;margin:20px 0}
+.note{background:#fff9e9!important;border-left:5px solid #e5a000;border-radius:10px;padding:16px 20px;margin:20px 0}
+.interactive,.quiz{background:#f7f7f7!important;background-image:none!important;color:#222!important;border:1px solid #e2e2e2!important;border-radius:15px;padding:25px;margin:25px 0}
+.interactive label{display:block;font-weight:bold;margin:12px 0 6px}
+.interactive input,.interactive select{width:100%;max-width:520px;padding:12px;border:1px solid #ccc;border-radius:8px;background:#fff!important;color:#222!important;font-size:16px}
+button{background:#ff641f!important;color:#fff!important;border:0!important;border-radius:8px;padding:12px 22px;margin:12px 8px 8px 0;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#dc4d0e!important}.result{background:#fff!important;color:#222!important;border:1px solid #ddd;border-radius:10px;padding:18px;margin-top:20px;line-height:1.8;min-height:55px}
+.question{background:#fff!important;color:#222!important;border:1px solid #e1e1e1;border-radius:10px;padding:18px;margin:18px 0}
+.question p{color:#222!important}.question label{display:inline-block;margin:7px 0;cursor:pointer;color:#333!important;font-weight:normal}
+.question input{accent-color:#ff641f}.feedback{font-weight:bold;margin-bottom:0}
+.video{position:relative;width:100%;aspect-ratio:16/9;margin:25px 0;border-radius:14px;overflow:hidden;background:#111}
+.video iframe{width:100%;height:100%;border:0}.extra{background:#f7f7f7!important;color:#222!important;border:1px solid #ddd;border-radius:10px;padding:18px 22px;margin:25px 0}
+.extra summary{color:#222!important;font-weight:bold;cursor:pointer}.extra a{color:#ed5b19!important}
+.site-footer{background:#111!important;background-image:none!important;color:#fff!important;padding:25px 0;text-align:center}
+.site-footer p,.site-footer a{color:#fff!important}.site-footer a:hover{color:#ff641f!important}
+@media(max-width:800px){.site-header .container{flex-direction:column!important;align-items:flex-start!important}.site-header .nav{gap:13px!important}.topic-hero{padding:35px 25px}.topic-hero h1{font-size:34px}.topic-hero p{font-size:16px}.content h2{font-size:23px}.interactive,.quiz{padding:17px}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container">
+<h1 class="logo"><a href="../index.html">JBMATH</a></h1>
+<nav class="nav">
+<a href="../pm1_progresiones.html">PM I</a><a href="../pm2_progresiones.html">PM II</a><a href="../pm3_progresiones.html">PM III</a><a href="../pm4_progresiones.html">PM IV</a><a href="../pm5_progresiones.html">PM V</a><a href="../pm6_progresiones.html">PM VI</a><a href="../recursos.html">Recursos</a><a href="../sobre_mi_contacto.html">Contacto</a>
+</nav></div></header>
+<main class="container content">
+<p class="breadcrumbs"><a href="../index.html">Inicio</a> › <a href="../pm1_progresiones.html">Pensamiento Matemático I</a> › <a href="index.html">Progresión 4</a> › Operaciones con fracciones</p>
+<section class="topic-hero">
+<span class="badge">PM I · Progresión 4</span>
+<h1>Operaciones con fracciones</h1>
+<p>Aprende a sumar, restar, multiplicar y dividir fracciones. Identifica los procedimientos, resuelve ejemplos paso a paso y practica con herramientas interactivas.</p>
+<div class="hero-links"><a href="index.html">← Regresar a Progresión 4</a><a href="pm1_p4_t6.html">Siguiente tema →</a></div>
+</section>
+<article class="topic">
+<h2>1. ¿Qué es una fracción?</h2>
+<p>Una fracción representa una o varias partes iguales de una unidad. Está formada por un numerador, que indica cuántas partes se consideran, y un denominador, que indica en cuántas partes iguales se divide la unidad.</p>
+<div class="formula">a/b = numerador / denominador, con b ≠ 0</div>
+<div class="example"><strong>Ejemplo:</strong><p>En la fracción 3/5, el numerador es 3 y el denominador es 5. Significa que se consideran 3 de las 5 partes iguales de una unidad.</p></div>
+
+<h2>2. Suma de fracciones</h2>
+<p>Para sumar fracciones debemos observar si tienen el mismo denominador o denominadores diferentes.</p>
+<h3>A. Suma con igual denominador</h3>
+<p>Se suman los numeradores y se conserva el denominador.</p>
+<div class="formula">a/c + b/c = (a + b)/c</div>
+<div class="example"><strong>Ejemplo: 2/7 + 3/7</strong><p>Paso 1. Sumamos los numeradores: 2 + 3 = 5.</p><p>Paso 2. Conservamos el denominador: 7.</p><p><strong>Resultado: 2/7 + 3/7 = 5/7.</strong></p></div>
+<h3>B. Suma con diferente denominador</h3>
+<p>Primero encontramos un denominador común, preferentemente el mínimo común múltiplo (MCM) de los denominadores. Después convertimos las fracciones equivalentes y sumamos los numeradores.</p>
+<div class="example"><strong>Ejemplo: 1/3 + 1/4</strong><p>Paso 1. Calculamos el MCM de 3 y 4: MCM = 12.</p><p>Paso 2. Convertimos: 1/3 = 4/12 y 1/4 = 3/12.</p><p>Paso 3. Sumamos: 4/12 + 3/12 = 7/12.</p><strong>Resultado: 7/12.</strong></div>
+
+<h2>3. Resta de fracciones</h2>
+<p>La resta sigue el mismo procedimiento que la suma: si los denominadores son iguales, restamos los numeradores; si son diferentes, buscamos un denominador común.</p>
+<div class="formula">a/c − b/c = (a − b)/c</div>
+<div class="example"><strong>Ejemplo A: denominadores iguales</strong><p>5/8 − 2/8 = (5 − 2)/8 = <strong>3/8</strong>.</p></div>
+<div class="example"><strong>Ejemplo B: denominadores diferentes: 3/4 − 1/6</strong><p>Paso 1. MCM de 4 y 6 = 12.</p><p>Paso 2. Convertimos: 3/4 = 9/12 y 1/6 = 2/12.</p><p>Paso 3. Restamos: 9/12 − 2/12 = 7/12.</p><strong>Resultado: 7/12.</strong></div>
+
+<h2>4. Multiplicación de fracciones</h2>
+<p>Para multiplicar fracciones multiplicamos numerador por numerador y denominador por denominador. No es necesario buscar un denominador común.</p>
+<div class="formula">a/b × c/d = (a × c)/(b × d)</div>
+<div class="example"><strong>Ejemplo: 2/3 × 3/5</strong><p>Numeradores: 2 × 3 = 6.</p><p>Denominadores: 3 × 5 = 15.</p><p>Resultado inicial: 6/15.</p><p>Simplificamos dividiendo entre 3.</p><strong>Resultado final: 2/5.</strong></div>
+<div class="note"><strong>Recuerda:</strong> en la multiplicación se multiplican directamente los términos correspondientes. Simplifica el resultado si es posible.</div>
+
+<h2>5. División de fracciones</h2>
+<p>Para dividir dos fracciones, multiplicamos la primera por el recíproco de la segunda. El recíproco se obtiene intercambiando numerador y denominador.</p>
+<div class="formula">a/b ÷ c/d = a/b × d/c</div>
+<div class="example"><strong>Ejemplo: 2/3 ÷ 4/5</strong><p>Paso 1. Conservamos la primera fracción: 2/3.</p><p>Paso 2. Invertimos la segunda: 5/4.</p><p>Paso 3. Multiplicamos: 2/3 × 5/4 = 10/12.</p><p>Paso 4. Simplificamos entre 2.</p><strong>Resultado final: 5/6.</strong></div>
+<div class="note"><strong>Importante:</strong> nunca se puede dividir entre una fracción igual a cero. El numerador de la segunda fracción debe ser distinto de cero.</div>
+
+<h2>6. Simplificación del resultado</h2>
+<p>Al terminar una operación, revisa si el numerador y el denominador tienen un divisor común. Divide ambos entre su máximo común divisor (MCD).</p>
+<div class="example"><strong>Ejemplo: simplificar 12/18</strong><p>MCD(12,18) = 6.</p><p>12 ÷ 6 = 2 y 18 ÷ 6 = 3.</p><strong>12/18 = 2/3.</strong></div>
+
+<h2>7. Calculadora de operaciones con fracciones</h2>
+<p>Escribe los numeradores y denominadores, selecciona la operación y observa el procedimiento y el resultado simplificado.</p>
+<section class="interactive">
+<label for="num1">Numerador de la primera fracción</label><input type="number" id="num1" value="1" step="1">
+<label for="den1">Denominador de la primera fracción</label><input type="number" id="den1" value="2" step="1">
+<label for="operacion">Operación</label><select id="operacion"><option value="+">Suma (+)</option><option value="-">Resta (−)</option><option value="*">Multiplicación (×)</option><option value="/">División (÷)</option></select>
+<label for="num2">Numerador de la segunda fracción</label><input type="number" id="num2" value="1" step="1">
+<label for="den2">Denominador de la segunda fracción</label><input type="number" id="den2" value="3" step="1">
+<button type="button" onclick="resolverFracciones()">Resolver operación</button><button type="button" onclick="limpiarCalculadora()">Limpiar</button>
+<div class="result" id="resultadoFracciones" aria-live="polite">El procedimiento aparecerá aquí.</div>
+</section>
+
+<h2>8. Video de apoyo</h2>
+<p>Refuerza los procedimientos de las cuatro operaciones con fracciones con el siguiente video.</p>
+<div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Operaciones con fracciones: suma, resta, multiplicación y división" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
+<h2>9. Mini-quiz: comprueba lo que aprendiste</h2>
+<p>Resuelve las 10 preguntas. Selecciona una respuesta en cada caso y al finalizar presiona “Calificar evaluación”.</p>
+<section class="quiz" id="quiz">
+<p id="progresoQuiz">Preguntas respondidas: 0 de 10</p><div id="preguntasQuiz">
+<div class="question" data-answer="b"><p><strong>1.</strong> ¿Cuál es el resultado de 2/7 + 3/7?</p><label><input type="radio" name="q1" value="a"> 5/14</label><br><label><input type="radio" name="q1" value="b"> 5/7</label><br><label><input type="radio" name="q1" value="c"> 6/7</label><p class="feedback"></p></div>
+<div class="question" data-answer="a"><p><strong>2.</strong> ¿Cuál es el MCM de 3 y 4?</p><label><input type="radio" name="q2" value="a"> 12</label><br><label><input type="radio" name="q2" value="b"> 7</label><br><label><input type="radio" name="q2" value="c"> 24</label><p class="feedback"></p></div>
+<div class="question" data-answer="c"><p><strong>3.</strong> ¿Cuánto es 1/3 + 1/4?</p><label><input type="radio" name="q3" value="a"> 2/7</label><br><label><input type="radio" name="q3" value="b"> 2/12</label><br><label><input type="radio" name="q3" value="c"> 7/12</label><p class="feedback"></p></div>
+<div class="question" data-answer="b"><p><strong>4.</strong> ¿Cuál es el resultado de 5/8 − 2/8?</p><label><input type="radio" name="q4" value="a"> 7/8</label><br><label><input type="radio" name="q4" value="b"> 3/8</label><br><label><input type="radio" name="q4" value="c"> 3/16</label><p class="feedback"></p></div>
+<div class="question" data-answer="a"><p><strong>5.</strong> ¿Cuánto es 3/4 − 1/6?</p><label><input type="radio" name="q5" value="a"> 7/12</label><br><label><input type="radio" name="q5" value="b"> 2/10</label><br><label><input type="radio" name="q5" value="c"> 1/2</label><p class="feedback"></p></div>
+<div class="question" data-answer="c"><p><strong>6.</strong> ¿Cuál es el resultado de 2/3 × 3/5?</p><label><input type="radio" name="q6" value="a"> 5/8</label><br><label><input type="radio" name="q6" value="b"> 6/8</label><br><label><input type="radio" name="q6" value="c"> 2/5</label><p class="feedback"></p></div>
+<div class="question" data-answer="b"><p><strong>7.</strong> ¿Qué se hace para dividir fracciones?</p><label><input type="radio" name="q7" value="a"> Se suman numeradores y denominadores.</label><br><label><input type="radio" name="q7" value="b"> Se multiplica por el recíproco de la segunda.</label><br><label><input type="radio" name="q7" value="c"> Se restan los denominadores.</label><p class="feedback"></p></div>
+<div class="question" data-answer="a"><p><strong>8.</strong> ¿Cuál es el resultado de 2/3 ÷ 4/5?</p><label><input type="radio" name="q8" value="a"> 5/6</label><br><label><input type="radio" name="q8" value="b"> 8/15</label><br><label><input type="radio" name="q8" value="c"> 6/5</label><p class="feedback"></p></div>
+<div class="question" data-answer="c"><p><strong>9.</strong> ¿Cuál es la simplificación de 12/18?</p><label><input type="radio" name="q9" value="a"> 3/4</label><br><label><input type="radio" name="q9" value="b"> 6/9</label><br><label><input type="radio" name="q9" value="c"> 2/3</label><p class="feedback"></p></div>
+<div class="question" data-answer="b"><p><strong>10.</strong> ¿Cuál es el denominador común mínimo de 1/2 y 1/5?</p><label><input type="radio" name="q10" value="a"> 7</label><br><label><input type="radio" name="q10" value="b"> 10</label><br><label><input type="radio" name="q10" value="c"> 15</label><p class="feedback"></p></div>
+</div>
+<button type="button" onclick="calificarQuiz()">Calificar evaluación</button><button type="button" onclick="reiniciarQuiz()">Reiniciar</button>
+<div class="result" id="resultadoQuiz" aria-live="polite">Tu calificación aparecerá aquí.</div>
+</section>
+
+<details class="extra"><summary>Material complementario (opcional)</summary><ul><li><a href="#" target="_blank" rel="noopener">Guía PDF</a></li><li><a href="#" target="_blank" rel="noopener">Ejercicios de práctica</a></li></ul></details>
+<p><a href="pm1_p4_t4.html">← Tema anterior</a> | <a href="pm1_p4_t6.html">Siguiente tema →</a></p>
+</article>
+</main>
+<footer class="site-footer"><div class="container"><p>&copy; 2026 Profe JB — <a href="https://www.youtube.com/@JBMATH" target="_blank" rel="noopener">Canal JBMATH</a></p></div></footer>
+
+<script>
+function mcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b!==0){const t=b;b=a%b;a=t;}return a;}
+function formatoFraccion(n,d){if(d<0){n=-n;d=-d;}const g=mcd(n,d);n/=g;d/=g;return d===1?String(n):`${n}/${d}`;}
+function resolverFracciones(){
+ const vals=["num1","den1","num2","den2"].map(id=>document.getElementById(id).value.trim());
+ const out=document.getElementById("resultadoFracciones"),op=document.getElementById("operacion").value;
+ if(vals.some(v=>v==="")){out.textContent="Completa los cuatro campos.";return;}
+ const [n1,d1,n2,d2]=vals.map(Number);
+ if(![n1,d1,n2,d2].every(Number.isSafeInteger)){out.textContent="Utiliza números enteros válidos.";return;}
+ if(d1===0||d2===0){out.textContent="Los denominadores no pueden ser cero.";return;}
+ if(op==="/"&&n2===0){out.textContent="No se puede dividir entre una fracción igual a cero.";return;}
+ let nr,dr,proc;
+ if(op==="+"){nr=n1*d2+n2*d1;dr=d1*d2;proc=`(${n1} × ${d2} + ${n2} × ${d1}) / (${d1} × ${d2})`;}
+ else if(op==="-"){nr=n1*d2-n2*d1;dr=d1*d2;proc=`(${n1} × ${d2} − ${n2} × ${d1}) / (${d1} × ${d2})`;}
+ else if(op==="*"){nr=n1*n2;dr=d1*d2;proc=`(${n1} × ${n2}) / (${d1} × ${d2})`;}
+ else{nr=n1*d2;dr=d1*n2;proc=`${n1}/${d1} × ${d2}/${n2}`;}
+ if(!Number.isSafeInteger(nr)||!Number.isSafeInteger(dr)){out.textContent="Los valores son demasiado grandes. Intenta con números menores.";return;}
+ out.innerHTML=`<strong>Operación:</strong> ${formatoFraccion(n1,d1)} ${op} ${formatoFraccion(n2,d2)}<br><strong>Procedimiento:</strong> ${proc}<br><strong>Fracción obtenida:</strong> ${nr}/${dr}<br><strong>Resultado simplificado:</strong> ${formatoFraccion(nr,dr)}`;
+}
+function limpiarCalculadora(){["num1","den1","num2","den2"].forEach(id=>document.getElementById(id).value="");document.getElementById("operacion").value="+";document.getElementById("resultadoFracciones").textContent="El procedimiento aparecerá aquí.";}
+function actualizarProgreso(){const total=document.querySelectorAll(".question").length;let n=0;for(let i=1;i<=total;i++)if(document.querySelector(`input[name="q${i}"]:checked`))n++;document.getElementById("progresoQuiz").textContent=`Preguntas respondidas: ${n} de ${total}`;}
+document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>input.addEventListener("change",actualizarProgreso));
+function calificarQuiz(){
+ const preguntas=document.querySelectorAll(".question");let correctas=0,respondidas=0;
+ preguntas.forEach((p,i)=>{const s=document.querySelector(`input[name="q${i+1}"]:checked`),f=p.querySelector(".feedback");if(!s){f.textContent="Pendiente de responder.";f.style.color="#c0392b";return;}respondidas++;if(s.value===p.dataset.answer){correctas++;f.textContent="¡Correcto!";f.style.color="#16803c";}else{f.textContent="Respuesta incorrecta. Repasa el procedimiento.";f.style.color="#c0392b";}});
+ const out=document.getElementById("resultadoQuiz");if(respondidas<preguntas.length){out.textContent=`Has respondido ${respondidas} de ${preguntas.length}. Contesta todas para obtener tu calificación.`;return;}
+ const nota=correctas*10;out.innerHTML=`<strong>Resultado: ${correctas} de ${preguntas.length} respuestas correctas.</strong><br>Calificación: ${nota}/100<br>${nota>=70?"¡Muy bien! Has acreditado esta práctica.":"Te recomendamos repasar los ejemplos y volver a intentarlo."}`;
+}
+function reiniciarQuiz(){document.querySelectorAll('#quiz input[type="radio"]').forEach(i=>i.checked=false);document.querySelectorAll(".feedback").forEach(f=>{f.textContent="";f.style.color="";});document.getElementById("resultadoQuiz").textContent="Tu calificación aparecerá aquí.";actualizarProgreso();}
+</script>
+</body>
+</html>
