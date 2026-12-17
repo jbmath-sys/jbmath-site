@@ -3,1374 +3,848 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aprende proporción directa, proporción inversa y porcentajes con ejemplos y ejercicios interactivos.">
-    <title>Proporción directa, inversa y porcentaje | JBMATH</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- La página está dentro de pm1_propositos -->
+    <title>PM I — Proporción directa, inversa y porcentaje | JBMATH</title>
+
+    <!-- Hoja de estilos original -->
     <link rel="stylesheet" href="../assets/style.css">
-
-    <style>
-        :root {
-            --jb-orange: #ff6b1a;
-            --jb-black: #171717;
-            --jb-gray: #666;
-            --jb-light: #f5f5f5;
-            --jb-border: #e5e5e5;
-            --jb-green: #16834a;
-            --jb-red: #c93636;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            color: var(--jb-black);
-            background: #fff;
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        .container {
-            width: min(1100px, 92%);
-            margin: auto;
-        }
-
-        .site-header {
-            background: #111;
-            color: white;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-inner {
-            min-height: 75px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            padding-top: 10px;
-            padding-bottom: 10px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 1.2rem;
-        }
-
-        .brand img {
-            width: 45px;
-            height: 45px;
-            object-fit: contain;
-        }
-
-        .brand span {
-            color: var(--jb-orange);
-        }
-
-        .main-nav {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        .main-nav a {
-            color: white;
-            text-decoration: none;
-            font-size: .9rem;
-        }
-
-        .main-nav a:hover {
-            color: var(--jb-orange);
-        }
-
-        .breadcrumbs {
-            color: #777;
-            font-size: .9rem;
-            padding: 22px 0;
-        }
-
-        .breadcrumbs a {
-            color: var(--jb-orange);
-            text-decoration: none;
-        }
-
-        .hero {
-            padding: 25px 0;
-        }
-
-        .hero-card {
-            background: #171717;
-            color: white;
-            border-radius: 18px;
-            padding: 45px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-card::after {
-            content: "";
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            border: 35px solid rgba(255, 107, 26, .18);
-            border-radius: 50%;
-            right: -60px;
-            top: -80px;
-        }
-
-        .badge {
-            display: inline-block;
-            background: var(--jb-orange);
-            color: white;
-            border-radius: 30px;
-            padding: 5px 14px;
-            font-size: .82rem;
-            font-weight: bold;
-        }
-
-        .hero h1 {
-            font-size: clamp(2rem, 5vw, 3.1rem);
-            line-height: 1.15;
-            margin: 20px 0 12px;
-        }
-
-        .hero p {
-            color: #ddd;
-            max-width: 750px;
-        }
-
-        .hero-links {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        .hero-links a {
-            color: white;
-            text-decoration: none;
-            border: 1px solid #777;
-            padding: 8px 15px;
-            border-radius: 8px;
-        }
-
-        .hero-links a:hover {
-            background: var(--jb-orange);
-            border-color: var(--jb-orange);
-        }
-
-        .topic {
-            padding: 20px 0;
-        }
-
-        .topic-card {
-            background: white;
-            border: 1px solid var(--jb-border);
-            border-radius: 14px;
-            padding: 25px;
-            margin: 18px 0;
-            box-shadow: 0 4px 15px rgba(0,0,0,.04);
-        }
-
-        h2 {
-            font-size: 1.55rem;
-            margin-top: 0;
-        }
-
-        h3 {
-            margin-top: 22px;
-        }
-
-        .accent {
-            color: var(--jb-orange);
-        }
-
-        .example {
-            background: #fff5ee;
-            border-left: 5px solid var(--jb-orange);
-            padding: 18px 22px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-
-        .math {
-            font-size: 1.2rem;
-            font-weight: bold;
-            text-align: center;
-            padding: 12px;
-            color: #222;
-        }
-
-        .steps {
-            padding-left: 25px;
-        }
-
-        .steps li {
-            margin: 10px 0;
-        }
-
-        .note {
-            background: #f3f3f3;
-            padding: 15px 18px;
-            border-radius: 9px;
-            margin: 18px 0;
-        }
-
-        .comparison {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin: 20px 0;
-        }
-
-        .comparison-card {
-            padding: 20px;
-            border: 1px solid var(--jb-border);
-            border-radius: 12px;
-            background: #fafafa;
-        }
-
-        .comparison-card h3 {
-            margin-top: 0;
-            color: var(--jb-orange);
-        }
-
-        .calculator,
-        .quiz {
-            background: #fafafa;
-            border: 1px solid var(--jb-border);
-            border-radius: 14px;
-            padding: 25px;
-            margin-top: 20px;
-        }
-
-        .calculator-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        input[type="number"],
-        select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 1rem;
-            background: white;
-        }
-
-        button {
-            border: none;
-            border-radius: 8px;
-            padding: 11px 18px;
-            background: var(--jb-orange);
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 15px;
-            font-size: .95rem;
-        }
-
-        button:hover {
-            background: #e85a0b;
-        }
-
-        .result {
-            margin-top: 18px;
-            padding: 16px;
-            border-radius: 9px;
-            background: #fff;
-            border: 1px solid var(--jb-border);
-            min-height: 55px;
-        }
-
-        .question {
-            padding: 18px 0;
-            border-bottom: 1px solid var(--jb-border);
-        }
-
-        .question p {
-            font-weight: bold;
-        }
-
-        .option {
-            display: block;
-            padding: 9px 12px;
-            margin: 7px 0;
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .option:hover {
-            border-color: var(--jb-orange);
-        }
-
-        .option input {
-            margin-right: 8px;
-        }
-
-        .feedback {
-            font-weight: bold;
-            margin-top: 8px;
-            font-size: .92rem;
-        }
-
-        .correct {
-            color: var(--jb-green);
-        }
-
-        .incorrect {
-            color: var(--jb-red);
-        }
-
-        .progress {
-            height: 9px;
-            background: #ddd;
-            border-radius: 20px;
-            overflow: hidden;
-            margin: 12px 0;
-        }
-
-        .progress-bar {
-            height: 100%;
-            width: 0;
-            background: var(--jb-orange);
-            transition: width .3s;
-        }
-
-        .video-block {
-            background: #171717;
-            color: white;
-            border-radius: 14px;
-            padding: 25px;
-            margin: 25px 0;
-        }
-
-        .video-placeholder {
-            background: #292929;
-            border-radius: 10px;
-            padding: 30px 15px;
-            text-align: center;
-            color: #ddd;
-        }
-
-        .video-placeholder a {
-            color: var(--jb-orange);
-        }
-
-        .next-topic {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            flex-wrap: wrap;
-            padding: 25px 0 45px;
-        }
-
-        .next-topic a {
-            text-decoration: none;
-            color: var(--jb-orange);
-            font-weight: bold;
-        }
-
-        .site-footer {
-            background: #111;
-            color: #bbb;
-            padding: 25px 0;
-            text-align: center;
-        }
-
-        .site-footer a {
-            color: var(--jb-orange);
-            text-decoration: none;
-        }
-
-        @media (max-width: 650px) {
-            .hero-card {
-                padding: 28px 22px;
-            }
-
-            .calculator-grid,
-            .comparison {
-                grid-template-columns: 1fr;
-            }
-
-            .main-nav {
-                gap: 12px;
-            }
-
-            .topic-card {
-                padding: 18px;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
-    <!-- ENCABEZADO -->
-    <header class="site-header">
-        <div class="header-inner container">
-
-            <a class="brand" href="../index.html">
-                <img src="../assets/imagenes/logo.png" alt="Logo JBMATH">
-                <div>JBMATH <span>Plataforma educativa</span></div>
-            </a>
-
-            <nav class="main-nav">
-                <a href="../index.html">Inicio</a>
-                <a href="../pm1_progresiones.html">PM I</a>
-                <a href="../pm2_progresiones.html">PM II</a>
-                <a href="../pm3_progresiones.html">PM III</a>
-                <a href="../pm4_progresiones.html">PM IV</a>
-                <a href="../pm5_progresiones.html">PM V</a>
-                <a href="../pm6_progresiones.html">PM VI</a>
-                <a href="../recursos.html">Recursos</a>
-                <a href="../sobre_mi_contacto.html">Contacto</a>
-            </nav>
-
-        </div>
-    </header>
-
-    <main class="container">
-
-        <!-- MIGAS DE PAN -->
-        <div class="breadcrumbs">
-            <a href="../index.html">Inicio</a> ›
-            <a href="../pm1_progresiones.html">Pensamiento Matemático I</a> ›
-            <a href="index.html">Progresión 4</a> ›
-            <strong>Proporción y porcentaje</strong>
-        </div>
-
-        <!-- PORTADA -->
-        <section class="hero">
-            <div class="hero-card">
-
-                <span class="badge">PM I · Progresión 4</span>
-
-                <h1>Proporción directa, inversa y porcentaje</h1>
-
-                <p>
-                    Aprende a identificar relaciones proporcionales,
-                    resolver problemas de proporcionalidad directa e inversa
-                    y calcular porcentajes en situaciones de la vida cotidiana.
-                </p>
-
-                <div class="hero-links">
-                    <a href="index.html">← Regresar a Progresión 4</a>
-                    <a href="pm1_p4_t5.html">Siguiente tema →</a>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="topic">
-
-            <!-- INTRODUCCIÓN -->
-            <div class="topic-card">
-                <h2>1. ¿Qué es una proporción?</h2>
-
-                <p>
-                    Una proporción es una igualdad entre dos razones.
-                    Una razón compara dos cantidades mediante una división.
-                </p>
-
-                <p>
-                    Las proporciones permiten resolver situaciones donde
-                    dos cantidades se relacionan entre sí, por ejemplo:
-                    el precio de varios productos, la distancia recorrida,
-                    el tiempo de trabajo o la cantidad de ingredientes
-                    de una receta.
-                </p>
-
-                <div class="example">
-                    <strong>Ejemplo:</strong>
-
-                    <p>
-                        Si 2 cuadernos cuestan $30, entonces 4 cuadernos
-                        del mismo tipo cuestan $60.
-                    </p>
-
-                    <div class="math">
-                        30/2 = 60/4 = 15
-                    </div>
-
-                    <p>
-                        Cada cuaderno cuesta $15. La relación entre
-                        cantidad y precio se mantiene constante.
-                    </p>
-                </div>
-            </div>
-
-            <!-- PROPORCIÓN DIRECTA -->
-            <div class="topic-card">
-                <h2>2. Proporción directa</h2>
-
-                <p>
-                    Dos magnitudes son directamente proporcionales cuando
-                    al aumentar una cantidad, la otra también aumenta
-                    en la misma proporción. De igual manera, si una
-                    disminuye, la otra también disminuye.
-                </p>
-
-                <p>
-                    En una proporción directa, el cociente entre las
-                    cantidades correspondientes permanece constante.
-                </p>
-
-                <div class="math">
-                    y = kx
-                </div>
-
-                <p>
-                    Donde:
-                </p>
-
-                <ul>
-                    <li><strong>x:</strong> primera magnitud.</li>
-                    <li><strong>y:</strong> segunda magnitud.</li>
-                    <li><strong>k:</strong> constante de proporcionalidad.</li>
-                </ul>
-
-                <h3>Ejemplo 1. Compra de cuadernos</h3>
-
-                <p>
-                    Si 3 cuadernos cuestan $45, ¿cuánto costarán
-                    7 cuadernos?
-                </p>
-
-                <ol class="steps">
-                    <li>Identificamos los datos: 3 cuadernos = $45.</li>
-                    <li>Calculamos el precio de un cuaderno: 45 ÷ 3 = 15.</li>
-                    <li>Multiplicamos por los 7 cuadernos: 7 × 15 = 105.</li>
-                </ol>
-
-                <div class="example">
-                    <strong>Respuesta:</strong>
-                    <div class="math">7 cuadernos = $105</div>
-                </div>
-
-                <h3>Ejemplo 2. Regla de tres directa</h3>
-
-                <p>
-                    Si 5 kilogramos de fruta cuestan $120,
-                    ¿cuánto costarán 8 kilogramos?
-                </p>
-
-                <div class="math">
-                    x = (8 × 120) / 5 = 192
-                </div>
-
-                <div class="example">
-                    <strong>Respuesta:</strong> 8 kilogramos cuestan $192.
-                </div>
-
-                <div class="note">
-                    <strong>Recuerda:</strong> en la proporción directa,
-                    cuando una magnitud se multiplica por un número,
-                    la otra también se multiplica por ese mismo número.
-                </div>
-            </div>
-
-            <!-- PROPORCIÓN INVERSA -->
-            <div class="topic-card">
-                <h2>3. Proporción inversa</h2>
-
-                <p>
-                    Dos magnitudes son inversamente proporcionales cuando
-                    al aumentar una cantidad, la otra disminuye en la
-                    misma proporción.
-                </p>
-
-                <p>
-                    En este caso, el producto de las magnitudes
-                    correspondientes permanece constante.
-                </p>
-
-                <div class="math">
-                    x × y = k
-                </div>
-
-                <p>
-                    Donde <strong>k</strong> representa una constante
-                    de proporcionalidad.
-                </p>
-
-                <h3>Ejemplo 1. Trabajadores y tiempo</h3>
-
-                <p>
-                    Si 4 trabajadores realizan una obra en 12 días,
-                    ¿cuántos días tardarán 8 trabajadores, suponiendo
-                    que todos trabajan al mismo ritmo?
-                </p>
-
-                <ol class="steps">
-                    <li>Identificamos los datos: 4 trabajadores y 12 días.</li>
-                    <li>Como aumentan los trabajadores, disminuyen los días.</li>
-                    <li>Aplicamos la proporción inversa:</li>
-                </ol>
-
-                <div class="math">
-                    x = (4 × 12) / 8 = 6
-                </div>
-
-                <div class="example">
-                    <strong>Respuesta:</strong>
-                    8 trabajadores tardarán 6 días.
-                </div>
-
-                <h3>Ejemplo 2. Velocidad y tiempo</h3>
-
-                <p>
-                    Un automóvil tarda 4 horas en recorrer una distancia
-                    a 60 km/h. ¿Cuánto tardaría si viajara a 80 km/h,
-                    manteniendo la misma distancia y las mismas condiciones?
-                </p>
-
-                <div class="math">
-                    x = (60 × 4) / 80 = 3
-                </div>
-
-                <div class="example">
-                    <strong>Respuesta:</strong>
-                    El automóvil tardaría 3 horas.
-                </div>
-
-                <div class="note">
-                    <strong>Importante:</strong> la proporcionalidad inversa
-                    supone que las demás condiciones permanecen constantes.
-                    Por ejemplo, que todos los trabajadores tengan
-                    el mismo rendimiento.
-                </div>
-            </div>
-
-            <!-- COMPARACIÓN -->
-            <div class="topic-card">
-                <h2>4. Diferencias entre proporción directa e inversa</h2>
-
-                <div class="comparison">
-
-                    <div class="comparison-card">
-                        <h3>Proporción directa</h3>
-
-                        <p>
-                            Si una cantidad aumenta, la otra también aumenta.
-                        </p>
-
-                        <div class="math">y = kx</div>
-
-                        <p><strong>Ejemplo:</strong></p>
-                        <p>Más productos comprados, mayor precio total.</p>
-                    </div>
-
-                    <div class="comparison-card">
-                        <h3>Proporción inversa</h3>
-
-                        <p>
-                            Si una cantidad aumenta, la otra disminuye.
-                        </p>
-
-                        <div class="math">x × y = k</div>
-
-                        <p><strong>Ejemplo:</strong></p>
-                        <p>Más trabajadores, menos tiempo para terminar una obra.</p>
-                    </div>
-
-                </div>
-
-                <div class="note">
-                    <strong>Truco para identificarlas:</strong>
-                    pregúntate qué sucede con una magnitud cuando la otra
-                    aumenta. Si ambas aumentan, puede ser directa; si una
-                    aumenta y la otra disminuye, puede ser inversa.
-                </div>
-            </div>
-
-            <!-- PORCENTAJES -->
-            <div class="topic-card">
-                <h2>5. Porcentaje</h2>
-
-                <p>
-                    Un porcentaje representa una cantidad como una
-                    parte de cada 100. Se representa con el símbolo %.
-                </p>
-
-                <div class="math">
-                    Porcentaje = (parte / total) × 100
-                </div>
-
-                <p>
-                    Por ejemplo, 25% significa 25 de cada 100,
-                    y puede expresarse como la fracción 25/100
-                    o como el número decimal 0.25.
-                </p>
-
-                <h3>Ejemplo 1. Calcular el 20% de una cantidad</h3>
-
-                <p>
-                    ¿Cuánto es el 20% de $500?
-                </p>
-
-                <div class="math">
-                    500 × 20/100 = 100
-                </div>
-
-                <div class="example">
-                    <strong>Respuesta:</strong> El 20% de $500 es $100.
-                </div>
-
-                <h3>Ejemplo 2. Descuento</h3>
-
-                <p>
-                    Una chamarra cuesta $800 y tiene un descuento del 15%.
-                    ¿Cuánto se pagará?
-                </p>
-
-                <ol class="steps">
-                    <li>Calculamos el descuento: 800 × 0.15 = 120.</li>
-                    <li>Restamos el descuento al precio original: 800 - 120 = 680.</li>
-                </ol>
-
-                <div class="example">
-                    <strong>Respuesta:</strong>
-                    Se pagarán $680.
-                </div>
-
-                <h3>Ejemplo 3. Aumento porcentual</h3>
-
-                <p>
-                    Un producto cuesta $250 y aumenta su precio un 12%.
-                    ¿Cuál será su nuevo precio?
-                </p>
-
-                <ol class="steps">
-                    <li>Calculamos el aumento: 250 × 0.12 = 30.</li>
-                    <li>Sumamos el aumento: 250 + 30 = 280.</li>
-                </ol>
-
-                <div class="example">
-                    <strong>Respuesta:</strong>
-                    El nuevo precio será de $280.
-                </div>
-            </div>
-
-            <!-- CONVERSIONES -->
-            <div class="topic-card">
-                <h2>6. Conversión de porcentajes, fracciones y decimales</h2>
-
-                <p>
-                    Un porcentaje puede expresarse como fracción o como
-                    número decimal.
-                </p>
-
-                <div class="example">
-                    <strong>Ejemplo: convertir 40%.</strong>
-
-                    <div class="math">
-                        40% = 40/100 = 0.40 = 2/5
-                    </div>
-                </div>
-
-                <h3>Para convertir un porcentaje a decimal</h3>
-                <p>
-                    Se divide entre 100 o se recorre el punto decimal
-                    dos lugares hacia la izquierda.
-                </p>
-                <div class="math">35% = 0.35</div>
-
-                <h3>Para convertir un decimal a porcentaje</h3>
-                <p>
-                    Se multiplica por 100 y se agrega el símbolo %.
-                </p>
-                <div class="math">0.75 × 100 = 75%</div>
-
-                <h3>Para convertir una fracción a porcentaje</h3>
-                <p>
-                    Se divide el numerador entre el denominador
-                    y se multiplica el resultado por 100.
-                </p>
-                <div class="math">
-                    3/4 = 0.75 × 100 = 75%
-                </div>
-            </div>
-
-            <!-- CALCULADORA -->
-            <div class="topic-card">
-                <h2>7. Herramienta interactiva: calculadora de proporciones y porcentajes</h2>
-
-                <p>
-                    Selecciona el tipo de cálculo e introduce los valores
-                    para obtener el resultado.
-                </p>
-
-                <div class="calculator">
-
-                    <label for="tipoCalculo">Tipo de cálculo</label>
-
-                    <select id="tipoCalculo" onchange="cambiarCalculadora()">
-                        <option value="directa">Proporción directa</option>
-                        <option value="inversa">Proporción inversa</option>
-                        <option value="porcentaje">Calcular porcentaje de una cantidad</option>
-                        <option value="descuento">Calcular precio con descuento</option>
-                        <option value="aumento">Calcular precio con aumento</option>
-                    </select>
-
-                    <div class="calculator-grid" style="margin-top:18px;">
-
-                        <div>
-                            <label id="labelA" for="valorA">Valor A</label>
-                            <input type="number" id="valorA" step="any" placeholder="Escribe un valor">
-                        </div>
-
-                        <div>
-                            <label id="labelB" for="valorB">Valor B</label>
-                            <input type="number" id="valorB" step="any" placeholder="Escribe un valor">
-                        </div>
-
-                        <div>
-                            <label id="labelC" for="valorC">Valor C</label>
-                            <input type="number" id="valorC" step="any" placeholder="Escribe un valor">
-                        </div>
-
-                    </div>
-
-                    <button type="button" onclick="calcular()">
-                        Calcular resultado
-                    </button>
-
-                    <div class="result" id="resultadoCalculadora" aria-live="polite">
-                        El resultado aparecerá aquí.
-                    </div>
-
-                    <div class="note" id="ayudaCalculadora">
-                        Directa: si A corresponde a B, ¿cuánto corresponde a C?
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- VIDEO -->
-            <div class="video-block">
-                <h2>8. Refuerza lo aprendido</h2>
-
-                <p>
-                    Repasa los conceptos de proporción directa, inversa
-                    y porcentaje con el material audiovisual de JBMATH.
-                </p>
-
-                <div class="video-placeholder">
-                    <p>Video educativo JBMATH</p>
-                    <p>
-                        Sustituye VIDEO_ID por el identificador real
-                        del video de YouTube.
-                    </p>
-
-                    <a href="https://www.youtube.com/@JBMATH"
-                       target="_blank" rel="noopener">
-                        Visitar canal de YouTube JBMATH
-                    </a>
-                </div>
-            </div>
-
-            <!-- MINI QUIZ -->
-            <div class="topic-card">
-                <h2>9. Mini-quiz: comprueba lo que aprendiste</h2>
-
-                <p>
-                    Responde las siguientes 10 preguntas.
-                    Selecciona una opción en cada ejercicio y revisa
-                    tu resultado al finalizar.
-                </p>
-
-                <div class="quiz">
-
-                    <strong>Progreso de respuestas</strong>
-
-                    <div class="progress">
-                        <div class="progress-bar" id="progressBar"></div>
-                    </div>
-
-                    <p id="progressText">0 de 10 preguntas respondidas</p>
-
-                    <form id="quizForm">
-
-                        <div class="question" data-answer="b">
-                            <p>1. ¿Qué es una proporción?</p>
-                            <label class="option"><input type="radio" name="q1" value="a"> A) Una suma de cantidades.</label>
-                            <label class="option"><input type="radio" name="q1" value="b"> B) Una igualdad entre dos razones.</label>
-                            <label class="option"><input type="radio" name="q1" value="c"> C) Una multiplicación de números enteros.</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="a">
-                            <p>2. Si 2 cuadernos cuestan $30, ¿cuánto cuestan 4 cuadernos?</p>
-                            <label class="option"><input type="radio" name="q2" value="a"> A) $60</label>
-                            <label class="option"><input type="radio" name="q2" value="b"> B) $45</label>
-                            <label class="option"><input type="radio" name="q2" value="c"> C) $90</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="c">
-                            <p>3. ¿Cuál es la expresión de una proporción directa?</p>
-                            <label class="option"><input type="radio" name="q3" value="a"> A) x + y = k</label>
-                            <label class="option"><input type="radio" name="q3" value="b"> B) x - y = k</label>
-                            <label class="option"><input type="radio" name="q3" value="c"> C) y = kx</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="b">
-                            <p>4. Si 4 trabajadores realizan una obra en 12 días, ¿cuánto tardan 8 trabajadores al mismo ritmo?</p>
-                            <label class="option"><input type="radio" name="q4" value="a"> A) 12 días</label>
-                            <label class="option"><input type="radio" name="q4" value="b"> B) 6 días</label>
-                            <label class="option"><input type="radio" name="q4" value="c"> C) 24 días</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="a">
-                            <p>5. ¿Cuál es la expresión de una proporción inversa?</p>
-                            <label class="option"><input type="radio" name="q5" value="a"> A) x × y = k</label>
-                            <label class="option"><input type="radio" name="q5" value="b"> B) y = kx</label>
-                            <label class="option"><input type="radio" name="q5" value="c"> C) x + y = k</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="c">
-                            <p>6. ¿Cuánto es el 20% de 500?</p>
-                            <label class="option"><input type="radio" name="q6" value="a"> A) 50</label>
-                            <label class="option"><input type="radio" name="q6" value="b"> B) 50.5</label>
-                            <label class="option"><input type="radio" name="q6" value="c"> C) 100</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="b">
-                            <p>7. ¿Cuál es la expresión decimal de 25%?</p>
-                            <label class="option"><input type="radio" name="q7" value="a"> A) 2.5</label>
-                            <label class="option"><input type="radio" name="q7" value="b"> B) 0.25</label>
-                            <label class="option"><input type="radio" name="q7" value="c"> C) 25.0</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="a">
-                            <p>8. Una camisa cuesta $400 y tiene 10% de descuento. ¿Cuánto se paga?</p>
-                            <label class="option"><input type="radio" name="q8" value="a"> A) $360</label>
-                            <label class="option"><input type="radio" name="q8" value="b"> B) $390</label>
-                            <label class="option"><input type="radio" name="q8" value="c"> C) $410</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="c">
-                            <p>9. ¿Cómo se convierte un decimal a porcentaje?</p>
-                            <label class="option"><input type="radio" name="q9" value="a"> A) Se divide entre 100.</label>
-                            <label class="option"><input type="radio" name="q9" value="b"> B) Se resta 100.</label>
-                            <label class="option"><input type="radio" name="q9" value="c"> C) Se multiplica por 100.</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <div class="question" data-answer="b">
-                            <p>10. Si un producto cuesta $200 y aumenta 15%, ¿cuál es su nuevo precio?</p>
-                            <label class="option"><input type="radio" name="q10" value="a"> A) $215</label>
-                            <label class="option"><input type="radio" name="q10" value="b"> B) $230</label>
-                            <label class="option"><input type="radio" name="q10" value="c"> C) $185</label>
-                            <div class="feedback"></div>
-                        </div>
-
-                        <button type="button" onclick="calificarQuiz()">
-                            Calificar evaluación
-                        </button>
-
-                        <button type="button"
-                                onclick="reiniciarQuiz()"
-                                style="background:#333;">
-                            Reiniciar evaluación
-                        </button>
-
-                    </form>
-
-                    <div class="result" id="resultadoQuiz" aria-live="polite">
-                        Tu calificación aparecerá aquí.
-                    </div>
-
-                </div>
-            </div>
-
-        </section>
-
-        <!-- NAVEGACIÓN -->
-        <div class="next-topic">
-            <a href="pm1_p4_t3.html">← Tema anterior</a>
+<header class="site-header">
+    <div class="container">
+
+        <h1 class="logo">
+            <a href="../index.html">JBMATH</a>
+        </h1>
+
+        <nav class="nav">
+            <a href="../pm1_progresiones.html">PM I</a>
+            <a href="../pm2_progresiones.html">PM II</a>
+            <a href="../pm3_progresiones.html">PM III</a>
+            <a href="../pm4_progresiones.html">PM IV</a>
+            <a href="../pm5_progresiones.html">PM V</a>
+            <a href="../pm6_progresiones.html">PM VI</a>
+            <a href="../recursos.html">Recursos</a>
+            <a href="../sobre_mi_contacto.html">Contacto</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="container content">
+
+    <!-- MIGAS DE PAN -->
+    <p class="breadcrumbs">
+        <a href="../index.html">Inicio</a> ›
+        <a href="../pm1_progresiones.html">Pensamiento Matemático I</a> ›
+        Progresión 4 ›
+        <strong>Proporción directa, inversa y porcentaje</strong>
+    </p>
+
+    <!-- ENCABEZADO DEL TEMA -->
+    <h1>PM I — Progresión 4</h1>
+
+    <article class="topic">
+
+        <h2>Proporción directa, inversa y porcentaje</h2>
+
+        <p class="intro">
+            Aprende a identificar relaciones proporcionales, resolver
+            problemas de proporcionalidad directa e inversa y calcular
+            porcentajes mediante ejemplos relacionados con situaciones
+            de la vida cotidiana.
+        </p>
+
+        <p>
+            <a href="index.html">← Regresar a PM I</a> |
             <a href="pm1_p4_t5.html">Siguiente tema →</a>
+        </p>
+
+        <!-- 1. INTRODUCCIÓN -->
+        <h2>1. ¿Qué es una proporción?</h2>
+
+        <p>
+            Una proporción es una igualdad entre dos razones.
+            Una razón permite comparar dos cantidades mediante una división.
+        </p>
+
+        <p>
+            Las proporciones se utilizan para resolver problemas relacionados
+            con precios, distancias, tiempos, cantidades y muchas otras
+            situaciones de la vida cotidiana.
+        </p>
+
+        <div class="example">
+            <strong>Ejemplo:</strong>
+
+            <p>
+                Si 2 cuadernos cuestan $30, ¿cuánto costarán 4 cuadernos?
+            </p>
+
+            <p>
+                Primero calculamos el precio de un cuaderno:
+            </p>
+
+            <p>
+                30 ÷ 2 = 15
+            </p>
+
+            <p>
+                Después multiplicamos por 4:
+            </p>
+
+            <p>
+                15 × 4 = 60
+            </p>
+
+            <strong>Respuesta: 4 cuadernos cuestan $60.</strong>
         </div>
 
-    </main>
+        <!-- 2. PROPORCIÓN DIRECTA -->
+        <h2>2. Proporción directa</h2>
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="site-footer">
-        <div class="container">
-            <p><strong>JBMATH</strong> | Aprende matemáticas paso a paso.</p>
+        <p>
+            Dos magnitudes son directamente proporcionales cuando al
+            aumentar una cantidad, la otra también aumenta en la misma
+            proporción.
+        </p>
+
+        <p>
+            De igual manera, si una disminuye, la otra también disminuye.
+        </p>
+
+        <p>
+            La expresión matemática de una proporción directa es:
+        </p>
+
+        <div class="example">
+            <h3>Fórmula</h3>
+            <p><strong>y = kx</strong></p>
+
+            <p>Donde:</p>
+            <ul>
+                <li>x representa la primera magnitud.</li>
+                <li>y representa la segunda magnitud.</li>
+                <li>k representa la constante de proporcionalidad.</li>
+            </ul>
+        </div>
+
+        <h3>Ejemplo 1. Compra de cuadernos</h3>
+
+        <p>
+            Si 3 cuadernos cuestan $45, ¿cuánto costarán 7 cuadernos?
+        </p>
+
+        <p><strong>Paso 1.</strong> Identificamos los datos:</p>
+
+        <ul>
+            <li>3 cuadernos = $45</li>
+            <li>7 cuadernos = x</li>
+        </ul>
+
+        <p><strong>Paso 2.</strong> Aplicamos la regla de tres directa:</p>
+
+        <div class="example">
+            <p><strong>x = (7 × 45) ÷ 3</strong></p>
+            <p><strong>x = 315 ÷ 3</strong></p>
+            <p><strong>x = 105</strong></p>
+
+            <strong>Respuesta: 7 cuadernos cuestan $105.</strong>
+        </div>
+
+        <h3>Ejemplo 2. Compra de fruta</h3>
+
+        <p>
+            Si 5 kilogramos de manzanas cuestan $120,
+            ¿cuánto costarán 8 kilogramos?
+        </p>
+
+        <div class="example">
+            <p>x = (8 × 120) ÷ 5</p>
+            <p>x = 960 ÷ 5</p>
+            <p><strong>x = $192</strong></p>
+        </div>
+
+        <!-- 3. PROPORCIÓN INVERSA -->
+        <h2>3. Proporción inversa</h2>
+
+        <p>
+            Dos magnitudes son inversamente proporcionales cuando
+            al aumentar una cantidad, la otra disminuye en la misma
+            proporción.
+        </p>
+
+        <p>
+            En este tipo de relación, el producto de las magnitudes
+            correspondientes permanece constante.
+        </p>
+
+        <div class="example">
+            <h3>Fórmula</h3>
+            <p><strong>x × y = k</strong></p>
+
             <p>
-                © 2026 Profe JB —
-                <a href="https://www.youtube.com/@JBMATH"
-                   target="_blank" rel="noopener">
-                    Canal JBMATH
-                </a>
+                Para resolver problemas de proporcionalidad inversa
+                utilizamos:
+            </p>
+
+            <p><strong>x = (A × B) ÷ C</strong></p>
+        </div>
+
+        <h3>Ejemplo 1. Trabajadores y tiempo</h3>
+
+        <p>
+            Si 4 trabajadores realizan una obra en 12 días,
+            ¿cuántos días tardarán 8 trabajadores realizando
+            el mismo trabajo y al mismo ritmo?
+        </p>
+
+        <p><strong>Paso 1.</strong> Identificamos los datos:</p>
+
+        <ul>
+            <li>4 trabajadores = 12 días.</li>
+            <li>8 trabajadores = x días.</li>
+        </ul>
+
+        <p><strong>Paso 2.</strong> Aplicamos la proporción inversa:</p>
+
+        <div class="example">
+            <p>x = (4 × 12) ÷ 8</p>
+            <p>x = 48 ÷ 8</p>
+            <p><strong>x = 6 días</strong></p>
+
+            <strong>Respuesta: 8 trabajadores tardarán 6 días.</strong>
+        </div>
+
+        <h3>Ejemplo 2. Velocidad y tiempo</h3>
+
+        <p>
+            Un automóvil tarda 4 horas en recorrer cierta distancia
+            a una velocidad de 60 km/h. ¿Cuánto tardará si aumenta
+            su velocidad a 80 km/h, manteniendo la misma distancia?
+        </p>
+
+        <div class="example">
+            <p>x = (60 × 4) ÷ 80</p>
+            <p>x = 240 ÷ 80</p>
+            <p><strong>x = 3 horas</strong></p>
+        </div>
+
+        <!-- 4. DIFERENCIAS -->
+        <h2>4. Diferencias entre proporción directa e inversa</h2>
+
+        <div class="example">
+            <h3>Proporción directa</h3>
+
+            <p>
+                Cuando una magnitud aumenta, la otra también aumenta.
+            </p>
+
+            <p>
+                Ejemplo: entre más productos compras, mayor es
+                el precio total.
+            </p>
+
+            <h3>Proporción inversa</h3>
+
+            <p>
+                Cuando una magnitud aumenta, la otra disminuye.
+            </p>
+
+            <p>
+                Ejemplo: entre más trabajadores participan,
+                menos tiempo se necesita para realizar una obra,
+                si todos trabajan al mismo ritmo.
             </p>
         </div>
-    </footer>
 
-    <script>
+        <p>
+            <strong>Consejo:</strong> antes de realizar una operación,
+            analiza qué sucede con una cantidad cuando cambia la otra.
+            Esto te ayudará a identificar qué tipo de proporción debes utilizar.
+        </p>
 
-        // CALCULADORA INTERACTIVA
+        <!-- 5. PORCENTAJE -->
+        <h2>5. ¿Qué es un porcentaje?</h2>
 
-        function cambiarCalculadora() {
+        <p>
+            Un porcentaje representa una cantidad como una parte de cada
+            100 unidades. Se representa mediante el símbolo %.
+        </p>
 
-            const tipo = document.getElementById("tipoCalculo").value;
+        <p>
+            Por ejemplo, 25% significa 25 de cada 100.
+        </p>
 
-            const labelA = document.getElementById("labelA");
-            const labelB = document.getElementById("labelB");
-            const labelC = document.getElementById("labelC");
+        <div class="example">
+            <h3>Fórmula para calcular un porcentaje</h3>
 
-            const inputA = document.getElementById("valorA");
-            const inputB = document.getElementById("valorB");
-            const inputC = document.getElementById("valorC");
+            <p>
+                <strong>Porcentaje = (Parte ÷ Total) × 100</strong>
+            </p>
 
-            const ayuda = document.getElementById("ayudaCalculadora");
+            <p>
+                Para calcular un porcentaje de una cantidad:
+            </p>
 
-            inputA.value = "";
-            inputB.value = "";
-            inputC.value = "";
+            <p>
+                <strong>Resultado = (Cantidad × Porcentaje) ÷ 100</strong>
+            </p>
+        </div>
 
-            if (tipo === "directa") {
+        <h3>Ejemplo 1. Calcular el 20% de 500</h3>
 
-                labelA.textContent = "Valor A";
-                labelB.textContent = "Valor B";
-                labelC.textContent = "Valor C";
+        <div class="example">
+            <p>Resultado = (500 × 20) ÷ 100</p>
+            <p>Resultado = 10000 ÷ 100</p>
+            <p><strong>Resultado = 100</strong></p>
+        </div>
 
-                inputA.placeholder = "Cantidad inicial";
-                inputB.placeholder = "Valor correspondiente";
-                inputC.placeholder = "Nueva cantidad";
+        <h3>Ejemplo 2. Descuento en una tienda</h3>
 
-                ayuda.textContent =
-                    "Directa: si A corresponde a B, ¿cuánto corresponde a C?";
+        <p>
+            Una chamarra cuesta $800 y tiene un descuento del 15%.
+            ¿Cuánto se pagará?
+        </p>
 
-            } else if (tipo === "inversa") {
+        <p><strong>Paso 1.</strong> Calculamos el descuento:</p>
 
-                labelA.textContent = "Valor A";
-                labelB.textContent = "Valor B";
-                labelC.textContent = "Valor C";
+        <div class="example">
+            <p>800 × 15 ÷ 100 = 120</p>
 
-                inputA.placeholder = "Primera cantidad";
-                inputB.placeholder = "Valor correspondiente";
-                inputC.placeholder = "Nueva cantidad";
+            <p><strong>Paso 2.</strong> Restamos el descuento:</p>
 
-                ayuda.textContent =
-                    "Inversa: si A corresponde a B, ¿cuánto corresponde a C?";
+            <p>800 - 120 = 680</p>
 
-            } else if (tipo === "porcentaje") {
+            <strong>Respuesta: se pagarán $680.</strong>
+        </div>
 
-                labelA.textContent = "Cantidad total";
-                labelB.textContent = "Porcentaje (%)";
-                labelC.style.display = "none";
-                inputC.style.display = "none";
+        <h3>Ejemplo 3. Aumento porcentual</h3>
 
-                inputA.placeholder = "Ejemplo: 500";
-                inputB.placeholder = "Ejemplo: 20";
+        <p>
+            Un producto cuesta $250 y aumenta su precio un 12%.
+            ¿Cuál será su nuevo precio?
+        </p>
 
-                ayuda.textContent =
-                    "Introduce la cantidad total y el porcentaje que deseas calcular.";
+        <div class="example">
+            <p>Aumento = 250 × 12 ÷ 100 = 30</p>
+            <p>Nuevo precio = 250 + 30</p>
+            <p><strong>Nuevo precio = $280</strong></p>
+        </div>
 
-            } else {
+        <!-- 6. CONVERSIONES -->
+        <h2>6. Conversión de porcentajes, fracciones y decimales</h2>
 
-                labelA.textContent = "Precio original";
-                labelB.textContent = "Porcentaje (%)";
-                labelC.style.display = "none";
-                inputC.style.display = "none";
+        <p>
+            Los porcentajes pueden expresarse como fracciones
+            o números decimales.
+        </p>
 
-                inputA.placeholder = "Ejemplo: 800";
-                inputB.placeholder = "Ejemplo: 15";
+        <div class="example">
+            <h3>Porcentaje a decimal</h3>
+            <p>35% = 35 ÷ 100 = 0.35</p>
 
-                if (tipo === "descuento") {
-                    ayuda.textContent =
-                        "Calcula el precio final después de aplicar un descuento.";
-                } else {
-                    ayuda.textContent =
-                        "Calcula el precio final después de aplicar un aumento.";
-                }
-            }
+            <h3>Decimal a porcentaje</h3>
+            <p>0.75 × 100 = 75%</p>
 
-            if (tipo === "directa" || tipo === "inversa") {
-                labelC.style.display = "block";
-                inputC.style.display = "block";
-            }
+            <h3>Fracción a porcentaje</h3>
+            <p>3/4 = 0.75 × 100 = 75%</p>
 
-            document.getElementById("resultadoCalculadora").textContent =
-                "El resultado aparecerá aquí.";
+            <h3>Porcentaje a fracción</h3>
+            <p>40% = 40/100 = 2/5</p>
+        </div>
+
+        <!-- 7. CALCULADORA -->
+        <h2>7. Calculadora interactiva</h2>
+
+        <p>
+            Utiliza esta herramienta para practicar los diferentes
+            tipos de proporcionalidad y el cálculo de porcentajes.
+        </p>
+
+        <div class="calculator">
+
+            <label for="tipoCalculo">Selecciona el tipo de cálculo:</label>
+
+            <select id="tipoCalculo" onchange="cambiarCalculadora()">
+                <option value="directa">Proporción directa</option>
+                <option value="inversa">Proporción inversa</option>
+                <option value="porcentaje">Calcular porcentaje</option>
+                <option value="descuento">Calcular descuento</option>
+                <option value="aumento">Calcular aumento</option>
+            </select>
+
+            <p>
+                <label for="valorA" id="labelA">Valor A:</label>
+                <input type="number" id="valorA" step="any" placeholder="Primer valor">
+            </p>
+
+            <p>
+                <label for="valorB" id="labelB">Valor B:</label>
+                <input type="number" id="valorB" step="any" placeholder="Segundo valor">
+            </p>
+
+            <p id="campoC">
+                <label for="valorC" id="labelC">Valor C:</label>
+                <input type="number" id="valorC" step="any" placeholder="Tercer valor">
+            </p>
+
+            <button type="button" onclick="calcular()">
+                Calcular resultado
+            </button>
+
+            <div class="result" id="resultadoCalculadora">
+                El resultado aparecerá aquí.
+            </div>
+
+        </div>
+
+        <!-- 8. VIDEO -->
+        <h2>8. Video de apoyo</h2>
+
+        <p>
+            Refuerza los conocimientos adquiridos con el siguiente
+            material audiovisual.
+        </p>
+
+        <div class="video">
+            <iframe
+                src="https://www.youtube.com/embed/VIDEO_ID"
+                title="Proporción directa, inversa y porcentaje"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- 9. EVALUACIÓN -->
+        <h2>9. Mini-quiz: comprueba lo que aprendiste</h2>
+
+        <p>
+            Resuelve las siguientes 10 preguntas para comprobar
+            cuánto aprendiste sobre proporciones y porcentajes.
+        </p>
+
+        <div class="quiz" id="quiz">
+
+            <p id="progresoQuiz">Preguntas respondidas: 0 de 10</p>
+
+            <div id="preguntasQuiz">
+
+                <div class="question" data-answer="b">
+                    <p>1. ¿Qué es una proporción?</p>
+                    <label><input type="radio" name="q1" value="a"> Una suma de cantidades.</label><br>
+                    <label><input type="radio" name="q1" value="b"> Una igualdad entre dos razones.</label><br>
+                    <label><input type="radio" name="q1" value="c"> Una resta de números.</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="a">
+                    <p>2. Si 2 cuadernos cuestan $30, ¿cuánto cuestan 4?</p>
+                    <label><input type="radio" name="q2" value="a"> $60</label><br>
+                    <label><input type="radio" name="q2" value="b"> $45</label><br>
+                    <label><input type="radio" name="q2" value="c"> $90</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="c">
+                    <p>3. ¿Cuál es la fórmula de una proporción directa?</p>
+                    <label><input type="radio" name="q3" value="a"> x + y = k</label><br>
+                    <label><input type="radio" name="q3" value="b"> x × y = k</label><br>
+                    <label><input type="radio" name="q3" value="c"> y = kx</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="b">
+                    <p>4. Si 4 trabajadores tardan 12 días, ¿cuánto tardan 8 trabajadores al mismo ritmo?</p>
+                    <label><input type="radio" name="q4" value="a"> 12 días</label><br>
+                    <label><input type="radio" name="q4" value="b"> 6 días</label><br>
+                    <label><input type="radio" name="q4" value="c"> 24 días</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="a">
+                    <p>5. ¿Cuál es la expresión de una proporción inversa?</p>
+                    <label><input type="radio" name="q5" value="a"> x × y = k</label><br>
+                    <label><input type="radio" name="q5" value="b"> y = kx</label><br>
+                    <label><input type="radio" name="q5" value="c"> x + y = k</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="c">
+                    <p>6. ¿Cuánto es el 20% de 500?</p>
+                    <label><input type="radio" name="q6" value="a"> 50</label><br>
+                    <label><input type="radio" name="q6" value="b"> 150</label><br>
+                    <label><input type="radio" name="q6" value="c"> 100</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="b">
+                    <p>7. ¿Cuál es la expresión decimal de 25%?</p>
+                    <label><input type="radio" name="q7" value="a"> 2.5</label><br>
+                    <label><input type="radio" name="q7" value="b"> 0.25</label><br>
+                    <label><input type="radio" name="q7" value="c"> 25.0</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="a">
+                    <p>8. Una camisa cuesta $400 y tiene 10% de descuento. ¿Cuánto se paga?</p>
+                    <label><input type="radio" name="q8" value="a"> $360</label><br>
+                    <label><input type="radio" name="q8" value="b"> $390</label><br>
+                    <label><input type="radio" name="q8" value="c"> $410</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="c">
+                    <p>9. ¿Cómo se convierte un decimal a porcentaje?</p>
+                    <label><input type="radio" name="q9" value="a"> Dividiendo entre 100.</label><br>
+                    <label><input type="radio" name="q9" value="b"> Restando 100.</label><br>
+                    <label><input type="radio" name="q9" value="c"> Multiplicando por 100.</label>
+                    <p class="feedback"></p>
+                </div>
+
+                <div class="question" data-answer="b">
+                    <p>10. Un producto cuesta $200 y aumenta 15%. ¿Cuál es su nuevo precio?</p>
+                    <label><input type="radio" name="q10" value="a"> $215</label><br>
+                    <label><input type="radio" name="q10" value="b"> $230</label><br>
+                    <label><input type="radio" name="q10" value="c"> $185</label>
+                    <p class="feedback"></p>
+                </div>
+
+            </div>
+
+            <button type="button" onclick="calificarQuiz()">
+                Calificar evaluación
+            </button>
+
+            <button type="button" onclick="reiniciarQuiz()">
+                Reiniciar
+            </button>
+
+            <div class="result" id="resultadoQuiz">
+                Tu calificación aparecerá aquí.
+            </div>
+
+        </div>
+
+        <!-- MATERIAL COMPLEMENTARIO -->
+        <details class="extra">
+            <summary>Material complementario (opcional)</summary>
+
+            <ul>
+                <li>
+                    <a href="#" target="_blank">Guía PDF</a>
+                </li>
+
+                <li>
+                    <a href="#" target="_blank">Ejercicios de práctica</a>
+                </li>
+            </ul>
+        </details>
+
+        <!-- NAVEGACIÓN -->
+        <p>
+            <a href="pm1_p4_t3.html">← Tema anterior</a> |
+            <a href="pm1_p4_t5.html">Siguiente tema →</a>
+        </p>
+
+    </article>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>
+            &copy; 2026 Profe JB —
+            <a href="https://www.youtube.com/@JBMATH"
+               target="_blank"
+               rel="noopener">
+                Canal JBMATH
+            </a>
+        </p>
+    </div>
+</footer>
+
+<script>
+
+// CALCULADORA
+
+function cambiarCalculadora() {
+
+    const tipo = document.getElementById("tipoCalculo").value;
+
+    const campoC = document.getElementById("campoC");
+
+    const labelA = document.getElementById("labelA");
+    const labelB = document.getElementById("labelB");
+
+    const inputA = document.getElementById("valorA");
+    const inputB = document.getElementById("valorB");
+    const inputC = document.getElementById("valorC");
+
+    inputA.value = "";
+    inputB.value = "";
+    inputC.value = "";
+
+    if (tipo === "directa" || tipo === "inversa") {
+
+        campoC.style.display = "block";
+
+        labelA.textContent = "Valor A:";
+        labelB.textContent = "Valor B:";
+
+    } else {
+
+        campoC.style.display = "none";
+
+        labelA.textContent = "Cantidad o precio:";
+        labelB.textContent = "Porcentaje (%):";
+
+    }
+
+    document.getElementById("resultadoCalculadora").textContent =
+        "El resultado aparecerá aquí.";
+}
+
+
+function calcular() {
+
+    const tipo = document.getElementById("tipoCalculo").value;
+
+    const campoA = document.getElementById("valorA").value;
+    const campoB = document.getElementById("valorB").value;
+    const campoC = document.getElementById("valorC").value;
+
+    const a = Number(campoA);
+    const b = Number(campoB);
+    const c = Number(campoC);
+
+    const resultado = document.getElementById("resultadoCalculadora");
+
+    if (campoA === "" || campoB === "") {
+        resultado.textContent = "Completa los valores solicitados.";
+        return;
+    }
+
+    if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        resultado.textContent = "Introduce valores numéricos válidos.";
+        return;
+    }
+
+    if (tipo === "directa" || tipo === "inversa") {
+
+        if (campoC === "" || !Number.isFinite(c)) {
+            resultado.textContent = "Completa los tres valores.";
+            return;
         }
 
+        if (tipo === "directa") {
 
-        function calcular() {
-
-            const tipo = document.getElementById("tipoCalculo").value;
-
-            const a = Number(document.getElementById("valorA").value);
-            const b = Number(document.getElementById("valorB").value);
-            const c = Number(document.getElementById("valorC").value);
-
-            const inputA = document.getElementById("valorA").value;
-            const inputB = document.getElementById("valorB").value;
-            const inputC = document.getElementById("valorC").value;
-
-            const resultado = document.getElementById("resultadoCalculadora");
-
-            if (inputA === "" || inputB === "") {
-                resultado.textContent = "Completa los campos solicitados.";
+            if (a === 0) {
+                resultado.textContent = "El primer valor no puede ser cero.";
                 return;
             }
 
-            if (!Number.isFinite(a) || !Number.isFinite(b)) {
-                resultado.textContent = "Introduce valores numéricos válidos.";
+            const x = (b * c) / a;
+
+            resultado.innerHTML =
+                "<strong>Proporción directa</strong><br>" +
+                "x = (B × C) ÷ A<br>" +
+                "x = (" + b + " × " + c + ") ÷ " + a +
+                "<br><strong>Resultado: " + x.toFixed(2) + "</strong>";
+
+        } else {
+
+            if (c === 0) {
+                resultado.textContent = "El tercer valor no puede ser cero.";
                 return;
             }
 
-            if (tipo === "directa" || tipo === "inversa") {
+            const x = (a * b) / c;
 
-                if (inputC === "" || !Number.isFinite(c)) {
-                    resultado.textContent = "Completa los tres valores.";
-                    return;
-                }
-
-                if (a === 0 || c === 0) {
-                    resultado.textContent =
-                        "Los valores de referencia deben ser distintos de cero.";
-                    return;
-                }
-
-                let x;
-
-                if (tipo === "directa") {
-
-                    x = (b * c) / a;
-
-                    resultado.innerHTML =
-                        "<strong>Proporción directa</strong><br>" +
-                        "x = (B × C) / A<br>" +
-                        "x = (" + b + " × " + c + ") / " + a +
-                        "<br><strong>Resultado: " + x.toFixed(4) + "</strong>";
-
-                } else {
-
-                    if (c === 0) {
-                        resultado.textContent =
-                            "El valor de referencia no puede ser cero.";
-                        return;
-                    }
-
-                    x = (a * b) / c;
-
-                    resultado.innerHTML =
-                        "<strong>Proporción inversa</strong><br>" +
-                        "x = (A × B) / C<br>" +
-                        "x = (" + a + " × " + b + ") / " + c +
-                        "<br><strong>Resultado: " + x.toFixed(4) + "</strong>";
-                }
-
-            } else {
-
-                if (a < 0 || b < 0) {
-                    resultado.textContent =
-                        "Introduce cantidades y porcentajes no negativos.";
-                    return;
-                }
-
-                if (tipo === "porcentaje") {
-
-                    const valor = a * b / 100;
-
-                    resultado.innerHTML =
-                        "<strong>Cálculo de porcentaje</strong><br>" +
-                        a + " × " + b + " / 100" +
-                        "<br><strong>Resultado: " + valor.toFixed(2) + "</strong>";
-
-                } else if (tipo === "descuento") {
-
-                    if (b > 100) {
-                        resultado.textContent =
-                            "El descuento no puede ser mayor al 100%.";
-                        return;
-                    }
-
-                    const descuento = a * b / 100;
-                    const precioFinal = a - descuento;
-
-                    resultado.innerHTML =
-                        "<strong>Descuento aplicado</strong><br>" +
-                        "Descuento: $" + descuento.toFixed(2) +
-                        "<br>Precio original: $" + a.toFixed(2) +
-                        "<br><strong>Precio final: $" +
-                        precioFinal.toFixed(2) + "</strong>";
-
-                } else if (tipo === "aumento") {
-
-                    const aumento = a * b / 100;
-                    const precioFinal = a + aumento;
-
-                    resultado.innerHTML =
-                        "<strong>Aumento aplicado</strong><br>" +
-                        "Aumento: $" + aumento.toFixed(2) +
-                        "<br>Precio original: $" + a.toFixed(2) +
-                        "<br><strong>Precio final: $" +
-                        precioFinal.toFixed(2) + "</strong>";
-                }
-            }
+            resultado.innerHTML =
+                "<strong>Proporción inversa</strong><br>" +
+                "x = (A × B) ÷ C<br>" +
+                "x = (" + a + " × " + b + ") ÷ " + c +
+                "<br><strong>Resultado: " + x.toFixed(2) + "</strong>";
         }
 
+    } else {
 
-        // PROGRESO DEL CUESTIONARIO
-
-        function actualizarProgreso() {
-
-            const preguntas = document.querySelectorAll(".question");
-            let respondidas = 0;
-
-            preguntas.forEach((pregunta, index) => {
-
-                const seleccion = document.querySelector(
-                    'input[name="q' + (index + 1) + '"]:checked'
-                );
-
-                if (seleccion) {
-                    respondidas++;
-                }
-            });
-
-            document.getElementById("progressBar").style.width =
-                (respondidas / preguntas.length * 100) + "%";
-
-            document.getElementById("progressText").textContent =
-                respondidas + " de " + preguntas.length +
-                " preguntas respondidas";
+        if (a < 0 || b < 0) {
+            resultado.textContent =
+                "Introduce cantidades y porcentajes no negativos.";
+            return;
         }
 
+        if (tipo === "porcentaje") {
 
-        document.querySelectorAll(
-            '#quizForm input[type="radio"]'
-        ).forEach(input => {
+            const x = (a * b) / 100;
 
-            input.addEventListener("change", actualizarProgreso);
+            resultado.innerHTML =
+                "<strong>Porcentaje calculado:</strong><br>" +
+                a + " × " + b + " ÷ 100" +
+                "<br><strong>Resultado: " + x.toFixed(2) + "</strong>";
 
-        });
+        } else if (tipo === "descuento") {
 
-
-        // CALIFICACIÓN DEL CUESTIONARIO
-
-        function calificarQuiz() {
-
-            const preguntas = document.querySelectorAll(".question");
-
-            let correctas = 0;
-            let respondidas = 0;
-
-            preguntas.forEach((pregunta, index) => {
-
-                const respuesta = pregunta.dataset.answer;
-
-                const seleccion = document.querySelector(
-                    'input[name="q' + (index + 1) + '"]:checked'
-                );
-
-                const feedback = pregunta.querySelector(".feedback");
-
-                if (!seleccion) {
-
-                    feedback.textContent =
-                        "No has respondido esta pregunta.";
-
-                    feedback.className = "feedback incorrect";
-
-                    return;
-                }
-
-                respondidas++;
-
-                if (seleccion.value === respuesta) {
-
-                    correctas++;
-
-                    feedback.textContent = "¡Correcto! Muy bien.";
-
-                    feedback.className = "feedback correct";
-
-                } else {
-
-                    feedback.textContent =
-                        "Respuesta incorrecta. Repasa el procedimiento.";
-
-                    feedback.className = "feedback incorrect";
-                }
-            });
-
-            if (respondidas < preguntas.length) {
-
-                document.getElementById("resultadoQuiz").textContent =
-                    "Has respondido " + respondidas +
-                    " de 10 preguntas. Completa las preguntas restantes.";
-
+            if (b > 100) {
+                resultado.textContent =
+                    "El descuento no puede superar el 100%.";
                 return;
             }
 
-            const calificacion = correctas * 10;
+            const descuento = (a * b) / 100;
+            const precioFinal = a - descuento;
 
-            document.getElementById("resultadoQuiz").innerHTML =
-                "<strong>Resultado final: " + correctas +
-                " de 10 respuestas correctas.</strong>" +
-                "<br>Calificación: " + calificacion + "/100" +
-                "<br>" +
-                (calificacion >= 70
-                    ? "¡Buen trabajo! Continúa practicando."
-                    : "Te recomendamos repasar el contenido e intentarlo nuevamente.");
+            resultado.innerHTML =
+                "<strong>Descuento:</strong> $" + descuento.toFixed(2) +
+                "<br><strong>Precio final:</strong> $" +
+                precioFinal.toFixed(2);
+
+        } else if (tipo === "aumento") {
+
+            const aumento = (a * b) / 100;
+            const precioFinal = a + aumento;
+
+            resultado.innerHTML =
+                "<strong>Aumento:</strong> $" + aumento.toFixed(2) +
+                "<br><strong>Precio final:</strong> $" +
+                precioFinal.toFixed(2);
+        }
+    }
+}
+
+
+// PROGRESO DEL MINI-QUIZ
+
+function actualizarProgreso() {
+
+    const preguntas = document.querySelectorAll(".question");
+
+    let respondidas = 0;
+
+    preguntas.forEach((pregunta, index) => {
+
+        const seleccion = document.querySelector(
+            'input[name="q' + (index + 1) + '"]:checked'
+        );
+
+        if (seleccion) {
+            respondidas++;
         }
 
+    });
 
-        // REINICIAR CUESTIONARIO
+    document.getElementById("progresoQuiz").textContent =
+        "Preguntas respondidas: " + respondidas + " de 10";
+}
 
-        function reiniciarQuiz() {
 
-            document.getElementById("quizForm").reset();
+document.querySelectorAll('#quiz input[type="radio"]').forEach(input => {
 
-            document.querySelectorAll(".feedback").forEach(feedback => {
+    input.addEventListener("change", actualizarProgreso);
 
-                feedback.textContent = "";
-                feedback.className = "feedback";
+});
 
-            });
 
-            document.getElementById("resultadoQuiz").textContent =
-                "Tu calificación aparecerá aquí.";
+// CALIFICAR MINI-QUIZ
 
-            actualizarProgreso();
+function calificarQuiz() {
+
+    const preguntas = document.querySelectorAll(".question");
+
+    let correctas = 0;
+    let respondidas = 0;
+
+    preguntas.forEach((pregunta, index) => {
+
+        const respuestaCorrecta = pregunta.dataset.answer;
+
+        const seleccion = document.querySelector(
+            'input[name="q' + (index + 1) + '"]:checked'
+        );
+
+        const feedback = pregunta.querySelector(".feedback");
+
+        if (!seleccion) {
+
+            feedback.textContent = "No has respondido esta pregunta.";
+            feedback.style.color = "red";
+
+            return;
         }
 
-    </script>
+        respondidas++;
+
+        if (seleccion.value === respuestaCorrecta) {
+
+            correctas++;
+
+            feedback.textContent = "¡Correcto! Muy bien.";
+            feedback.style.color = "green";
+
+        } else {
+
+            feedback.textContent =
+                "Respuesta incorrecta. Repasa el tema e inténtalo nuevamente.";
+
+            feedback.style.color = "red";
+
+        }
+
+    });
+
+    const resultado = document.getElementById("resultadoQuiz");
+
+    if (respondidas < 10) {
+
+        resultado.textContent =
+            "Has respondido " + respondidas +
+            " de 10 preguntas. Completa todas para obtener tu calificación.";
+
+        return;
+    }
+
+    const calificacion = correctas * 10;
+
+    resultado.innerHTML =
+        "<strong>Resultado: " + correctas + " de 10 respuestas correctas.</strong>" +
+        "<br>Calificación: " + calificacion + "/100" +
+        "<br>" +
+        (calificacion >= 70
+            ? "¡Excelente trabajo! Sigue aprendiendo en JBMATH."
+            : "Te recomendamos repasar el tema y volver a intentarlo.");
+
+}
+
+
+// REINICIAR MINI-QUIZ
+
+function reiniciarQuiz() {
+
+    document.getElementById("quiz").querySelectorAll(
+        'input[type="radio"]'
+    ).forEach(input => input.checked = false);
+
+    document.querySelectorAll(".feedback").forEach(feedback => {
+
+        feedback.textContent = "";
+        feedback.style.color = "";
+
+    });
+
+    document.getElementById("resultadoQuiz").textContent =
+        "Tu calificación aparecerá aquí.";
+
+    actualizarProgreso();
+
+}
+
+</script>
 
 </body>
 </html>
